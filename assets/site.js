@@ -64,6 +64,7 @@ $$("[data-count]").forEach((el) => counter.observe(el));
 
 /* ---------- one scroll loop for every scroll-driven effect ---------- */
 const root = document.documentElement;
+const mcta = document.querySelector(".mcta");
 const frame = $(".frame"), pnav = $(".pnav"), hz = $(".hz"), rail = $(".hz .rail"), story = $(".story");
 const rows = $$(".rows .r"), pars = $$(".par"), says = $$(".say");
 const navLinks = $$(".pnav a.l[href^='#']");
@@ -77,6 +78,7 @@ function onScroll() {
     const h = frame.offsetHeight;
     frame.style.setProperty("--hp", reduced ? 0 : clamp(y / h).toFixed(3));
     pnav && pnav.classList.toggle("show", y > h * .7);
+    if (mcta) { const c = document.getElementById("contact"); const nearForm = c && c.getBoundingClientRect().top < vh * .9; const on = y > h * .7 && !nearForm; mcta.classList.toggle("show", on); mcta.setAttribute("aria-hidden", String(!on)); mcta.tabIndex = on ? 0 : -1; }
   }
   if (!reduced) {
     rows.forEach((r, i) => { const dir = i % 2 ? 1 : -1; r.style.transform = `translateX(${(dir * y * .25) - (i % 2 ? 600 : 0)}px)`; });

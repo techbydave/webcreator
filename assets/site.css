@@ -651,3 +651,42 @@ section.nudge{padding:40px 0 10px}
 .nudgemail:hover{color:#fff}
 @media(max-width:860px){.nudgebox{grid-template-columns:1fr;padding:34px 24px;gap:24px}.nudgecta{justify-self:start}}
 @media(max-width:520px){.promise{grid-template-columns:1fr 1fr}.promise li{flex-direction:column;gap:8px;font-size:.78rem}.promise b{font-size:.86rem}.promise svg{width:30px;height:30px;padding:7px}}
+
+/* ---------- clearer hero offer (Dec 2026) ---------- */
+.copy .gets{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:-8px 0 20px;max-width:380px}
+.copy .gets li{display:flex;align-items:center;gap:8px;font-size:.86rem;font-weight:500;color:var(--ink);line-height:1.25}
+.copy .gets li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.copy .btn-hero{height:54px;padding:0 10px 0 24px;font-size:1rem}
+.copy .ctanote{display:block;margin-top:12px;font-size:.76rem;color:var(--dim)}
+@media(max-width:900px){.copy .gets{max-width:none}}
+
+/* ---------- outcome line on each service tile ---------- */
+.tile .win{display:flex;gap:8px;align-items:flex-start;margin-top:12px;padding-top:12px;border-top:1px solid rgba(29,42,56,.1);color:var(--ink);font-weight:500;font-size:.9rem;max-width:460px}
+.tile .win svg{flex:none;width:16px;height:16px;margin-top:3px;color:var(--blue)}
+
+/* ---------- industry examples ---------- */
+.inds2{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ind{display:flex;flex-direction:column;gap:10px;padding:26px 24px;border-radius:26px;transition:transform .3s,box-shadow .3s}
+.ind:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.ind h3{font-size:1.18rem;font-weight:500;letter-spacing:-.01em;line-height:1.25}
+.ind p{color:var(--dim);font-size:.9rem;line-height:1.5}
+.ind .see{margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;gap:8px;font-size:.86rem;font-weight:500;color:var(--blue)}
+.ind .see .go{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 4px 10px rgba(52,82,110,.12)}
+.ind .see svg{width:13px;height:13px}
+.indcta{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:28px;color:var(--dim);font-size:.92rem}
+@media(max-width:1100px){.inds2{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.inds2{grid-template-columns:1fr}.indcta{flex-direction:column;gap:12px}}
+
+/* ---------- sticky call to action on phones ---------- */
+.mcta{display:none}
+@media(max-width:760px){
+  .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:95;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:22px;
+    background:rgba(255,255,255,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #fff;box-shadow:0 14px 34px rgba(52,82,110,.25);
+    transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .mcta.show{transform:none}
+  .mcta b{display:block;font-size:.9rem;color:var(--ink)}
+  .mcta small{font-size:.74rem;color:var(--dim)}
+  .mcta .btn{height:44px;padding:0 18px;font-size:.9rem}
+  .pnav{display:none}
+}
+.t-a .ui{min-height:210px;margin-bottom:28px}

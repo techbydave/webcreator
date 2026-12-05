@@ -690,3 +690,21 @@ section.nudge{padding:40px 0 10px}
   .pnav{display:none}
 }
 .t-a .ui{min-height:210px;margin-bottom:28px}
+
+/* hero, simplified after feedback: one headline, one phone, one button, one proof label */
+.copy p .result{display:block;font-weight:600;color:var(--ink);font-size:1.02rem;margin-bottom:4px}
+.copy .gets li.hl{color:var(--blue)}
+.copy .ctas{align-items:center}
+.plink{font-size:.88rem;font-weight:500;color:var(--dim);text-decoration:underline;text-underline-offset:3px;padding:0 6px}
+.plink:hover{color:var(--ink)}
+.who.proof{bottom:38px;gap:12px;padding:8px 10px 8px 16px;text-decoration:none;color:var(--ink);transition:transform .35s,background .3s}
+.who.proof:hover{transform:translateY(-3px);background:rgba(255,255,255,.7)}
+.who.proof small{display:block;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
+.who.proof b{display:block;font-size:.9rem;font-weight:600;line-height:1.2}
+.who.proof .go{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;flex:none}
+.who.proof .go svg{width:12px;height:12px}
+.dotlive{flex:none;width:9px;height:9px;border-radius:50%;background:#9aa9b7}
+.who.proof.real .dotlive{background:#1fbf75;box-shadow:0 0 0 4px rgba(31,191,117,.18)}
+@media(max-width:900px){
+  .frame .stage{order:1}.who.proof{order:2;align-self:center;margin:16px 22px 0}.frame .copy{order:3}
+}

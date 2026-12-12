@@ -592,6 +592,8 @@ footer a:hover{color:var(--blue)}
 .shot.web img{display:block;width:100%;flex:1;min-height:0;object-fit:cover;object-position:top left;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .case:hover .shot.web img{transform:scale(1.04)}
 .work{grid-template-columns:1fr 1fr}
+.case.feature{grid-column:1/-1}.case.feature .shot.web{height:460px}
+@media(max-width:820px){.case.feature .shot.web{height:auto}}
 @media(max-width:820px){.work{grid-template-columns:1fr}.case .shot.web{display:block;height:auto}.case .shot.web img{height:auto;flex:none}}
 
 /* ---------- footer ---------- */

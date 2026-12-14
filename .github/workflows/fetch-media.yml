@@ -1,0 +1,27 @@
+name: Fetch voiceover files
+on:
+  push:
+    paths: ["media/vo/urls.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download each file listed in urls.txt
+        run: |
+          while read -r name url; do
+            [ -z "$name" ] && continue
+            [ -f "media/vo/$name" ] && continue
+            curl -fsSL -o "media/vo/$name" "$url"
+            ls -la "media/vo/$name"
+          done < media/vo/urls.txt
+      - name: Commit the files
+        run: |
+          git config user.name "techbydave"
+          git config user.email "dave@techbydave.com"
+          git add media/vo/*.mp3 || true
+          git commit -m "Add voiceover files" || echo "nothing to commit"
+          git push

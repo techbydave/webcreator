@@ -1,2 +1,3 @@
 vo1.mp3 https://elevenlabsusercontent.com/database/workspace/7e8a0f31bfc04ca2831c0d1357dd7973/content_generation/RVBwPpebaftEfAYTmAus/UQ8rMh8b3PcLmDbCAzxd/content.mp3?Expires=1797285600&KeyName=assets-cdn-key-1&Signature=9BD9aDQHeLnWkEicSfWeEr2n640=
 vo2.mp3 https://elevenlabsusercontent.com/database/workspace/7e8a0f31bfc04ca2831c0d1357dd7973/content_generation/k3MFbn6pnAbBNU2jhpEJ/nWekAo0tNGpVYy4ir4vJ/content.mp3?Expires=1797285600&KeyName=assets-cdn-key-1&Signature=MI6Bvhth1CuPXpVHQYcMx1GBmTE=
+r06.mp3 https://elevenlabsusercontent.com/database/workspace/7e8a0f31bfc04ca2831c0d1357dd7973/content_generation/pZctc2blTL8ntSLqUm6s/jwUifIJ5YQ09I1UuZGxd/content.mp3?Expires=1797289200&KeyName=assets-cdn-key-1&Signature=uWlNNeYuNqPKbdtiwUsZKbM1vYU=

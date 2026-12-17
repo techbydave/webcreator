@@ -715,3 +715,21 @@ section.nudge{padding:40px 0 10px}
 .inds2.three{grid-template-columns:repeat(3,1fr)}
 @media(max-width:1100px){.inds2.three{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.inds2.three{grid-template-columns:1fr}}
+
+/* Real example card (industry pages) */
+.case{border-radius:28px;padding:18px;display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center}
+.case-shot{display:block;border-radius:18px;overflow:hidden;background:#1B0F0A;box-shadow:0 24px 50px rgba(27,15,10,.28);text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.case-shot:hover{transform:translateY(-4px)}
+.case-shot:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.case-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#2a1a12}
+.case-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,244,220,.28)}
+.case-bar b{margin-left:10px;font:500 .74rem var(--sans);color:rgba(255,244,220,.75)}
+.case-shot img{display:block;width:100%;height:auto}
+.case-info ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:12px}
+.case-info li{padding-left:26px;position:relative;color:var(--dim);line-height:1.5}
+.case-info li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(26,92,255,.15)}
+.case-info li b{color:var(--ink);font-weight:600}
+.case-go{display:inline-flex;align-items:center;padding:12px 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500}
+.case-go:hover,.case-go:focus-visible{background:var(--blue)}
+@media(max-width:900px){.case{grid-template-columns:1fr;padding:14px}.case-info{padding:4px 8px 10px}}
+@media (prefers-reduced-motion:reduce){.case-shot,.case-shot:hover{transition:none;transform:none}}

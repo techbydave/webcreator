@@ -733,3 +733,23 @@ section.nudge{padding:40px 0 10px}
 .case-go:hover,.case-go:focus-visible{background:var(--blue)}
 @media(max-width:900px){.case{grid-template-columns:1fr;padding:14px}.case-info{padding:4px 8px 10px}}
 @media (prefers-reduced-motion:reduce){.case-shot,.case-shot:hover{transition:none;transform:none}}
+
+/* Accessibility pass (Dec 2026, UI/UX Pro Max checks): 44px tap targets and 12px+ labels.
+   The small type inside the illustrated mockups (.pane, .appt, .bcard…) is left as it is. */
+.label{font-size:.8rem}
+.badge{font-size:.78rem}
+.step .when,.hz .card .when{font-size:.8rem}
+.who small,.who.proof small{font-size:.78rem}
+.cmp thead th{font-size:.8rem}
+.mcta small{font-size:.8rem}
+.field input:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label,.field select+label{font-size:.76rem}
+.brand{min-height:44px}
+.nav .btn,.pnav .btn{height:44px}
+.cursel,.pnav .cursel{height:44px}
+.plan .btn,.plans .btn{height:46px}
+.fcol{gap:0}
+.fcol a{display:inline-flex;align-items:center;min-height:44px}
+/* underlined text links keep their look; an invisible box around them takes the tap */
+.plink,.nudgemail,.contact .mail,.crumbs a{position:relative}
+.plink::after,.nudgemail::after,.contact .mail::after,.crumbs a::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}
+.chap .k{font-size:.8rem}

@@ -45,3 +45,4 @@ r47.mp3 https://elevenlabsusercontent.com/database/workspace/7e8a0f31bfc04ca2831
 r48.mp3 https://elevenlabsusercontent.com/database/workspace/7e8a0f31bfc04ca2831c0d1357dd7973/content_generation/atKBXVSHlLJgX9PuVzHP/iSFCQEQy701xSaBatvy7/content.mp3?Expires=1797289200&KeyName=assets-cdn-key-1&Signature=qsiUKH4MOry5HXQsFgsAFWSBzWQ=
 r49.mp3 https://elevenlabsusercontent.com/database/workspace/7e8a0f31bfc04ca2831c0d1357dd7973/content_generation/czFdkfESsspGi2nhMp8q/Sff1MI8Yn8tT7oSlgOCp/content.mp3?Expires=1797289200&KeyName=assets-cdn-key-1&Signature=k_oOcFEm2tn2wKiJAakGCw0nTN8=
 r50.mp3 https://elevenlabsusercontent.com/database/workspace/7e8a0f31bfc04ca2831c0d1357dd7973/content_generation/c4vB9BLNqbiXqyduQv5l/b0xPceq3yHm7udfIZZuK/content.mp3?Expires=1797289200&KeyName=assets-cdn-key-1&Signature=38jfCGYhTc2mp8V4sKDCybs3k8M=
+sold.mp3 https://assets.vidiq.com/voiceovers/c221cc9c-100b-4c87-aade-5fc191d2f72e/cfc53164-2155-4962-a791-4d45e7a3fb64.mp3

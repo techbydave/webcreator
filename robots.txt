@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://webcreator.techbydave.com/sitemap.xml
+Sitemap: https://brassawning.com/sitemap.xml

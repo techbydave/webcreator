@@ -1,4 +1,4 @@
-/* WebCreator by TechByDave: shared page script (home + about).
+/* Brass Awning: shared page script (home + about).
    Every feature checks that its elements exist, so one file serves both pages. */
 {
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;

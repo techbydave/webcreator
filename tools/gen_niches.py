@@ -1,12 +1,14 @@
 """Builds the industry landing pages (websites-for-*.html) from one template.
 Each page has its own wording, problems, features and FAQ so it isn't a copy of the others.
-Run: python3 tools/gen_niches.py"""
+Run: python3 tools/gen_niches.py
+Note: the generated pages were later edited by hand (accessibility pass, Brass Awning
+rename, logo), so diff the output before committing a regenerated page."""
 import html
 import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BASE = "https://webcreator.techbydave.com/"
+BASE = "https://brassawning.com/"
 SWOOSH = "M1 13c6-1 11-5 17-11 2 4 1 7-2 9 6-1 10-3 17-8-3 7-9 13-20 15-5 1-9-1-12-5z"
 ARROW = '<span class="dot"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>'
 
@@ -15,7 +17,7 @@ PAGES = [
         "slug": "websites-for-salons",
         "nav": "Salons",
         "word": "SALON",
-        "title": "Salon & Barber Websites in Toronto with Online Booking | WebCreator",
+        "title": "Salon & Barber Websites in Toronto with Online Booking | Brass Awning",
         "desc": "Websites for salons, barbers and beauty studios in Toronto. Clients see your services and prices, request a time online and you approve it in one tap. Live in about 14 days, from $349.",
         "label": "Salons, barbers & beauty studios",
         "h1": 'A salon website that <em>fills your chair.</em>',
@@ -45,7 +47,7 @@ PAGES = [
         "slug": "websites-for-counsellors",
         "nav": "Counsellors",
         "word": "CALM",
-        "title": "Websites for Counsellors & Therapists in Toronto | WebCreator",
+        "title": "Websites for Counsellors & Therapists in Toronto | Brass Awning",
         "desc": "Calm, trustworthy websites for counsellors, therapists and coaches in Toronto. Explain your approach, let clients request a consultation online and manage it all from a private dashboard. From $349.",
         "label": "Counsellors, therapists & coaches",
         "h1": 'A practice website that feels <em>safe to reach out to.</em>',
@@ -75,7 +77,7 @@ PAGES = [
         "slug": "websites-for-cleaning-services",
         "nav": "Cleaners",
         "word": "CLEAN",
-        "title": "Websites for Cleaning Services in Toronto | WebCreator",
+        "title": "Websites for Cleaning Services in Toronto | Brass Awning",
         "desc": "Websites for cleaning companies and cleaners in Toronto and the GTA. Get quote requests online, show up on Google Maps and hand out matching flyers and business cards. From $349.",
         "label": "Cleaning companies & cleaners",
         "h1": 'A cleaning website that <em>brings in quotes.</em>',
@@ -105,7 +107,7 @@ PAGES = [
         "slug": "websites-for-contractors",
         "nav": "Contractors",
         "word": "BUILD",
-        "title": "Websites for Contractors & Trades in Toronto | WebCreator",
+        "title": "Websites for Contractors & Trades in Toronto | Brass Awning",
         "desc": "Websites for contractors, renovators, plumbers, electricians and trades in Toronto and the GTA. Show your past projects, get quote requests online and show up on Google Maps. From $349.",
         "label": "Contractors, renovators & trades",
         "h1": 'Show your best jobs. <em>Win the next one.</em>',
@@ -136,7 +138,7 @@ PAGES = [
 
 def nav_brand(href, label=None):
     a = f' aria-label="{label}"' if label else ""
-    return f'<a class="brand" href="{href}"{a}><svg viewBox="0 0 34 20" aria-hidden="true"><path d="{SWOOSH}" fill="#1d2a38"/></svg>WebCreator</a>'
+    return f'<a class="brand" href="{href}"{a}><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30A24 24 0 0 1 30 6" fill="none" stroke="#1a5cff" stroke-width="7" stroke-linecap="round"/><circle cx="31" cy="29" r="4.4" fill="currentColor"/></svg>Brass Awning</a>'
 
 
 def other_links(cur):
@@ -153,11 +155,11 @@ def page(p):
             {"@type": "Service", "name": plain_h1, "serviceType": "Website design", "url": url,
              "audience": {"@type": "BusinessAudience", "name": p["label"]},
              "areaServed": [{"@type": "City", "name": "Toronto"}, "Worldwide"],
-             "provider": {"@id": f"{BASE}#business", "@type": "ProfessionalService", "name": "WebCreator by TechByDave", "url": BASE},
+             "provider": {"@id": f"{BASE}#business", "@type": "ProfessionalService", "name": "Brass Awning", "url": BASE},
              "offers": [{"@type": "Offer", "name": "Starter Website", "price": "349", "priceCurrency": "USD"},
                         {"@type": "Offer", "name": "Business Online", "price": "899", "priceCurrency": "USD"}]},
             {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]},
-            {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WebCreator", "item": BASE},
+            {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Brass Awning", "item": BASE},
                                                              {"@type": "ListItem", "position": 2, "name": p["label"], "item": url}]},
         ],
     }
@@ -202,7 +204,7 @@ def page(p):
 
 <header class="frame about niche" id="top">
   <nav class="nav" aria-label="Main">
-    {nav_brand("index.html", "WebCreator home")}
+    {nav_brand("index.html", "Brass Awning home")}
     <ul><li><a href="index.html#included">What you get</a></li><li><a href="index.html#process">How it works</a></li><li><a href="index.html#plans">Plans</a></li><li><a href="index.html#work">Work</a></li><li><a href="about.html">About</a></li></ul>
     <a class="btn btn-white" href="index.html#contact">Get a quote</a>
   </nav>
@@ -211,7 +213,7 @@ def page(p):
 
   <div class="ahero">
     <div>
-      <nav class="crumbs reveal-up" aria-label="Breadcrumb"><a href="index.html">WebCreator</a> <span aria-hidden="true">›</span> <span>{e(p["label"])}</span></nav>
+      <nav class="crumbs reveal-up" aria-label="Breadcrumb"><a href="index.html">Brass Awning</a> <span aria-hidden="true">›</span> <span>{e(p["label"])}</span></nav>
       <h1 class="reveal-up" style="transition-delay:.1s;margin-top:16px">{p["h1"]}</h1>
       <p class="lead reveal-up" style="transition-delay:.25s">{e(p["lead"])}</p>
       <div class="ctas reveal-up" style="transition-delay:.4s;display:flex;gap:10px;flex-wrap:wrap">
@@ -272,7 +274,7 @@ def page(p):
 
 <footer class="sitefoot"><div class="wrap fgrid">
   <div class="fbrand">
-    <a class="brand" href="/" aria-label="WebCreator by TechByDave, home"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M1 13c6-1 11-5 17-11 2 4 1 7-2 9 6-1 10-3 17-8-3 7-9 13-20 15-5 1-9-1-12-5z" fill="#1d2a38"/></svg>WebCreator</a>
+    <a class="brand" href="/" aria-label="Brass Awning, home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30A24 24 0 0 1 30 6" fill="none" stroke="#1a5cff" stroke-width="7" stroke-linecap="round"/><circle cx="31" cy="29" r="4.4" fill="currentColor"/></svg>Brass Awning</a>
     <p>Websites, booking dashboards and Google setup for small businesses in Toronto and beyond. Designed and built by Dave at TechByDave.</p>
     <a class="btn btn-blue" href="/#contact">Get a free quote <span class="dot"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
   </div>

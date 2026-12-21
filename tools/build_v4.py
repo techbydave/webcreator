@@ -200,6 +200,7 @@ page = f'''<!DOCTYPE html>
 <a class="mcta" id="mcta" href="#contact" aria-hidden="true" tabindex="-1"><span><b>Free quote, same day</b><small>From $349 · fixed price</small></span><span class="btn btn-lunar"><span class="t">Get started</span><span class="arr">{ARR}</span></span></a>
 <div class="peekpos" hidden></div>
 <script src="assets/v4.js?v=4"></script>
+<script async src="https://dashboard.brassawning.com/t.js"></script>
 </body>
 </html>
 '''

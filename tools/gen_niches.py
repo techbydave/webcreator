@@ -284,6 +284,7 @@ def page(p):
 </div><div class="wrap fbase"><span>© <span class="year">2026</span> TechByDave, Toronto, Canada</span><span>Fixed prices. You own your domain, site and content.</span></div></footer>
 
 <script src="assets/site.js?v=202611252355"></script>
+<script async src="https://dashboard.brassawning.com/t.js"></script>
 </body>
 </html>
 '''

@@ -11,7 +11,7 @@ assert len(faqs) >= 8, len(faqs)
 
 ARR = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
 NE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg>'
-LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30A24 24 0 0 1 30 6" fill="none" stroke="#1a5cff" stroke-width="7" stroke-linecap="round"/><circle cx="31" cy="29" r="4.4" fill="currentColor"/></svg>'
+LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgn" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0a1124"/><stop offset="1" stop-color="#2a3a68"/></linearGradient></defs><path d="M6 30A24 24 0 0 1 30 6" fill="none" stroke="url(#lgn)" stroke-width="7" stroke-linecap="round"/><circle cx="31" cy="29" r="4.4" fill="currentColor"/></svg>'
 LOGO_L = '<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a8b0bd"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#c6ccd6"/></linearGradient></defs><path d="M6 30A24 24 0 0 1 30 6" fill="none" stroke="url(#lg1)" stroke-width="7" stroke-linecap="round"/><circle cx="31" cy="29" r="4.4" fill="#e6e9ef"/></svg>'
 
 def btn(cls, text, href, extra=''):
@@ -124,7 +124,7 @@ page = f'''<!DOCTYPE html>
   <div class="lanyard" id="lanyard" aria-label="Dave's badge">
     <svg class="cord" aria-hidden="true"><path class="cordp" id="cord"/></svg>
     <div class="badge" id="badge"><div class="photo"><img src="images/dave.jpg" alt="Dave, founder of Brass Awning" loading="lazy"></div>
-      <div class="bm"><div><b>Dave</b><small>Founder · Brass Awning</small></div>{LOGO}</div>
+      <div class="bm"><div><b>Dave</b><small>Founder · Brass Awning</small></div>{LOGO_L}</div>
       <div class="live"><i></i>Taking new projects</div></div>
   </div>
 </div></section>
@@ -168,12 +168,12 @@ page = f'''<!DOCTYPE html>
     <span class="pills"><i></i><i></i><i></i>Websites built for real businesses</span>
     <h2>Have a business?<br><span class="sil">Let's get it online.</span></h2>
     <p>Book a free 15-minute call. No commitment. I reply within one business day.</p>
-    <div class="ctas">{btn("btn-lunar", "Book a free call", "#contact")}<a class="btn btn-ghost" href="mailto:dave@techbydave.com">Send a message {ARR}</a></div>
+    <div class="ctas">{btn("btn-lunar", "Book a free call", "#contact")}<a class="btn btn-ghost" href="mailto:hello@brassawning.com">Send a message {ARR}</a></div>
   </div></div>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap cgrid">
-  <div><span class="eyebrow">Free quote</span><h2 class="rise" style="margin-top:12px">Let's get your<br><span class="soft">business online.</span></h2><p class="lead" style="margin-top:16px">Tell me a little about your business. I'll reply within one business day with a fixed price and a timeline.</p><a class="mail" href="mailto:dave@techbydave.com">dave@techbydave.com</a></div>
+  <div><span class="eyebrow">Free quote</span><h2 class="rise" style="margin-top:12px">Let's get your<br><span class="soft">business online.</span></h2><p class="lead" style="margin-top:16px">Tell me a little about your business. I'll reply within one business day with a fixed price and a timeline.</p><a class="mail" href="mailto:hello@brassawning.com">hello@brassawning.com</a></div>
   <form id="quote" novalidate>
     <div class="field"><input id="n" name="name" placeholder=" " autocomplete="name" required><label for="n">Your name</label></div>
     <div class="field"><input id="b" name="business" placeholder=" " autocomplete="organization" required><label for="b">Business name</label></div>
@@ -191,7 +191,7 @@ page = f'''<!DOCTYPE html>
     <div><a class="brand" href="/">{LOGO_L}Brass Awning</a><p>Websites, booking dashboards and Google setup for small businesses in Toronto and beyond.</p>{btn("btn-lunar", "Book a free call", "#contact")}</div>
     <nav aria-label="Studio"><h4>Studio</h4><a href="#work">Work</a><a href="#included">Services</a><a href="#process">Process</a><a href="#plans">Plans</a><a href="about.html">About</a></nav>
     <nav aria-label="Who it's for"><h4>Who it's for</h4><a href="websites-for-restaurants.html">Restaurants</a><a href="websites-for-salons.html">Salons + barbers</a><a href="websites-for-counsellors.html">Counsellors</a><a href="websites-for-cleaning-services.html">Cleaning services</a><a href="websites-for-contractors.html">Contractors</a></nav>
-    <nav aria-label="Contact"><h4>Contact</h4><a href="mailto:dave@techbydave.com">dave@techbydave.com</a><a href="https://www.instagram.com/brassawning/" target="_blank" rel="noopener">Instagram</a><a href="https://techbydave.com">TechByDave</a></nav>
+    <nav aria-label="Contact"><h4>Contact</h4><a href="mailto:hello@brassawning.com">hello@brassawning.com</a><a href="https://www.instagram.com/brassawning/" target="_blank" rel="noopener">Instagram</a><a href="https://techbydave.com">TechByDave</a></nav>
   </div>
   <div class="wrap fbase"><span>© <span class="year">2026</span> Brass Awning, Toronto, Canada</span><a href="#top">Back to top ↑</a></div>
   <div class="dotword" data-t="brass awning" aria-hidden="true">brass awning</div>
@@ -199,7 +199,7 @@ page = f'''<!DOCTYPE html>
 
 <a class="mcta" id="mcta" href="#contact" aria-hidden="true" tabindex="-1"><span><b>Free quote, same day</b><small>From $349 · fixed price</small></span><span class="btn btn-lunar"><span class="t">Get started</span><span class="arr">{ARR}</span></span></a>
 <div class="peekpos" hidden></div>
-<script src="assets/v4.js?v=3"></script>
+<script src="assets/v4.js?v=4"></script>
 </body>
 </html>
 '''

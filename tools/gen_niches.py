@@ -267,7 +267,7 @@ def page(p):
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <a class="btn btn-blue" href="index.html#contact">Get a free quote {ARROW}</a>
-      <a class="btn btn-white" href="mailto:dave@techbydave.com">dave@techbydave.com</a>
+      <a class="btn btn-white" href="mailto:hello@brassawning.com">hello@brassawning.com</a>
     </div>
   </div>
 </div></section>
@@ -280,7 +280,7 @@ def page(p):
   </div>
   <nav class="fcol" aria-label="Services"><h4>Services</h4><a href="/#included">What you get</a><a href="/#process">How it works</a><a href="/#plans">Plans and prices</a><a href="/#addon-launch">Add-ons</a><a href="/#faq">Questions</a></nav>
   <nav class="fcol" aria-label="Industries"><h4>Who it's for</h4><a href="/websites-for-salons.html">Salons and barbers</a><a href="/websites-for-counsellors.html">Counsellors and therapists</a><a href="/websites-for-cleaning-services.html">Cleaning services</a><a href="/websites-for-contractors.html">Contractors and trades</a></nav>
-  <nav class="fcol" aria-label="Contact"><h4>Say hello</h4><a href="mailto:dave@techbydave.com">dave@techbydave.com</a><a href="https://www.instagram.com/webcreator.dave/" target="_blank" rel="noopener">Instagram</a><a href="/about.html">About Dave</a><a href="https://techbydave.com">TechByDave</a></nav>
+  <nav class="fcol" aria-label="Contact"><h4>Say hello</h4><a href="mailto:hello@brassawning.com">hello@brassawning.com</a><a href="https://www.instagram.com/webcreator.dave/" target="_blank" rel="noopener">Instagram</a><a href="/about.html">About Dave</a><a href="https://techbydave.com">TechByDave</a></nav>
 </div><div class="wrap fbase"><span>© <span class="year">2026</span> TechByDave, Toronto, Canada</span><span>Fixed prices. You own your domain, site and content.</span></div></footer>
 
 <script src="assets/site.js?v=202611252355"></script>

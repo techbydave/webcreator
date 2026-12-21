@@ -66,7 +66,7 @@ page = f'''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 {jsonld}
-<link rel="stylesheet" href="assets/v4.css?v=1">
+<link rel="stylesheet" href="assets/v4.css?v=2">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -111,7 +111,7 @@ page = f'''<!DOCTYPE html>
 <section class="process" id="process"><div class="pin">
   <div class="ptxt"><span class="eyebrow">How it works</span><h2>From first call to launch,<br><span style="color:var(--s400)">step by step.</span></h2><p class="lead">One person from the first call to launch day. Clear steps, no surprises.</p><div class="count"><b id="dayn">Day 1</b>of about 14</div></div>
   <div class="pathbox" id="pathbox">
-    <svg viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true"><path class="ghost" d="M40 70 C 260 -10, 420 150, 330 250 S 150 430, 360 470 S 700 330, 760 540"/><path class="line" id="pline" d="M40 70 C 260 -10, 420 150, 330 250 S 150 430, 360 470 S 700 330, 760 540"/></svg>
+    <svg viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true"><path class="ghost" d="M60 70 C 260 -10, 420 150, 330 250 S 150 430, 360 470 S 680 330, 730 540"/><path class="line" id="pline" d="M60 70 C 260 -10, 420 150, 330 250 S 150 430, 360 470 S 680 330, 730 540"/></svg>
     <div class="stops-m" id="stops">{stops_html}</div>
   </div>
 </div></section>
@@ -199,7 +199,7 @@ page = f'''<!DOCTYPE html>
 
 <a class="mcta" id="mcta" href="#contact" aria-hidden="true" tabindex="-1"><span><b>Free quote, same day</b><small>From $349 · fixed price</small></span><span class="btn btn-lunar"><span class="t">Get started</span><span class="arr">{ARR}</span></span></a>
 <div class="peekpos" hidden></div>
-<script src="assets/v4.js?v=1"></script>
+<script src="assets/v4.js?v=2"></script>
 </body>
 </html>
 '''

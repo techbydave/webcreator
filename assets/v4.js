@@ -6,6 +6,29 @@ const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k)
 const ease = (k) => 1 - Math.pow(1 - k, 3);
 const prog = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
 
+/* ---------- inertial wheel scrolling (mouse + trackpad; touch stays native) ---------- */
+const root = document.documentElement;
+if (!reduced && matchMedia("(pointer: fine)").matches) {
+  root.classList.add("smooth");
+  let target = scrollY, current = scrollY, running = false, last = 0, mine = -1;
+  const maxY = () => root.scrollHeight - innerHeight;
+  const inner = (el, dy) => { for (; el && el !== document.body; el = el.parentElement) { if (el.matches("select,textarea,[data-native-scroll]")) return true; const st = getComputedStyle(el); if (/(auto|scroll)/.test(st.overflowY) && el.scrollHeight > el.clientHeight + 1 && (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1)) return true; } return false; };
+  const step = (t) => { const dt = last ? Math.min(64, t - last) : 16; last = t;
+    current += (target - current) * (1 - Math.pow(1 - .085, dt / 16.67));
+    if (Math.abs(target - current) < .3) current = target;
+    mine = Math.round(current); scrollTo(0, current);
+    if (current !== target) requestAnimationFrame(step); else { running = false; last = 0; } };
+  addEventListener("wheel", (e) => { if (e.defaultPrevented || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || inner(e.target, e.deltaY)) return;
+    e.preventDefault(); const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
+    if (!running) target = current = scrollY;
+    target = clamp(target + e.deltaY * k, 0, maxY());
+    if (!running) { running = true; requestAnimationFrame(step); } }, { passive: false });
+  addEventListener("scroll", () => { if (running && Math.abs(scrollY - mine) > 2) { running = false; last = 0; } if (!running) target = current = scrollY; }, { passive: true });
+  // in-page links glide with the same easing
+  document.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const el = a.getAttribute("href") === "#top" ? document.body : document.querySelector(a.getAttribute("href")); if (!el) return;
+    e.preventDefault(); target = clamp(el.getBoundingClientRect().top + scrollY - (el === document.body ? 0 : 20), 0, maxY()); current = scrollY; if (!running) { running = true; requestAnimationFrame(step); } history.replaceState(null, "", a.getAttribute("href")); });
+}
+
 /* ---------- headings rise word by word; blocks reveal ---------- */
 $$(".rise").forEach((h) => {
   const walk = (n) => [...n.childNodes].forEach((c) => {
@@ -42,10 +65,12 @@ function layoutStrip(t, sp) {
     const d = i - mid, k = c.classList.contains("phone") ? .5 : c.classList.contains("laptop") ? 1.25 : .78;
     const h = base * (c.classList.contains("laptop") ? .72 : 1) * (1 - Math.abs(d) * .045), w = c.classList.contains("laptop") ? h * 1.55 : h * k;
     const drift = reduced ? 0 : Math.sin(t / 2400 + i) * 6;
+    const intro = reduced ? 1 : ease(clamp((t - t0 - 500 - Math.abs(d) * 90) / 1400));
+    c.style.opacity = intro;
     const x = d * gap + smx * -40 * (1 + Math.abs(d) * .2), y = Math.pow(Math.abs(d), 1.6) * 7 * (1 - sp * .6) + drift - sp * 30;
     const ry = d * -7 * (1 - sp * .5) + smx * 8, rz = d * 1.4 * (1 - sp);
     c.style.width = w + "px"; c.style.height = h + "px";
-    c.style.transform = `translate(-50%,-50%) translate3d(${x}px,${y}px,${-Math.abs(d) * 40}px) rotateY(${ry}deg) rotateZ(${rz}deg)`;
+    c.style.transform = `translate(-50%,-50%) translate3d(${x}px,${y + (1 - intro) * 220}px,${-Math.abs(d) * 40}px) rotateY(${ry}deg) rotateZ(${rz}deg)`;
     c.style.zIndex = 20 - Math.round(Math.abs(d) * 2);
   });
 }
@@ -64,14 +89,14 @@ addEventListener("pointermove", (e) => { tx = e.clientX + 24; ty = e.clientY - 1
 
 /* ---------- process: the path draws as you scroll, stops light up ---------- */
 const proc = $("#process"), pline = $("#pline"), pbox = $("#pathbox"), stops = $$(".stop"), dayn = $("#dayn");
-const STOP_AT = [.02, .27, .52, .76, .985], DAYS = ["Day 1", "Day 2", "Day 5", "Day 12", "Day 14"];
+const STOP_AT = [.02, .26, .5, .78, .985], DAYS = ["Day 1", "Day 2", "Day 5", "Day 12", "Day 14"];
 let plen = 0;
 function placeStops() {
-  if (!pline || innerWidth <= 900) { stops.forEach((s) => { s.style.left = s.style.top = ""; s.classList.remove("left"); }); return; }
+  if (!pline || innerWidth <= 900) { stops.forEach((s) => { s.style.left = s.style.top = ""; s.classList.remove("left", "up", "down"); }); return; }
   plen = pline.getTotalLength(); pline.style.strokeDasharray = plen;
   const vb = { w: 800, h: 600 }, bw = pbox.clientWidth, bh = pbox.clientHeight;
   stops.forEach((s, i) => { const p = pline.getPointAtLength(plen * STOP_AT[i]); const x = p.x / vb.w * bw, y = p.y / vb.h * bh;
-    s.style.left = x + "px"; s.style.top = y + "px"; s.classList.toggle("left", x > bw * .62); });
+    s.style.left = x + "px"; s.style.top = y + "px"; s.classList.toggle("left", i === 0 || i === 2); s.classList.toggle("up", i === 3); s.classList.toggle("down", i === 4); });
 }
 
 /* ---------- lanyard badge: a damped pendulum you can grab ---------- */
@@ -120,20 +145,21 @@ const secs = links.map((a) => $(a.getAttribute("href"))).filter(Boolean);
 let lastY = scrollY;
 
 /* ---------- one frame loop ---------- */
-let prevT = performance.now();
+let prevT = performance.now(), sy = scrollY, pp = 0, gg = 0, spread = 0; const t0 = performance.now();
 function frame(t) {
   const dt = Math.min(.033, (t - prevT) / 1000); prevT = t;
   smx = lerp(smx, mx, .06);
   const y = scrollY;
   sv = lerp(sv, y - lastSY, .2); lastSY = y;
-  if (track) { const sp = clamp(y / (innerHeight * .9)); layoutStrip(t, sp); }
+  sy = lerp(sy, y, 1 - Math.pow(1 - .14, dt * 60));
+  if (track) { spread = lerp(spread, clamp(y / (innerHeight * .9)), .08); layoutStrip(t, spread); }
   if (sw.length) { const r = stmt.getBoundingClientRect(); const k = clamp((innerHeight * .85 - r.top) / (r.height + innerHeight * .45)); const n = Math.round(k * sw.length); sw.forEach((s, i) => s.classList.toggle("lit", i < n)); }
-  if (peek) { px = lerp(px, tx, .18); py = lerp(py, ty, .18); peek.style.transform = `translate(${px}px,${py}px)`; }
-  if (proc && innerWidth > 900 && plen) { const p = clamp((prog(proc) - .05) / .85); pline.style.strokeDashoffset = plen * (1 - p); let last = 0; stops.forEach((s, i) => { const on = p >= STOP_AT[i] - .01; s.classList.toggle("on", on); if (on) last = i; }); if (dayn) dayn.textContent = DAYS[last]; }
+  if (peek) { px = lerp(px, tx, .12); py = lerp(py, ty, .12); peek.style.transform = `translate(${px}px,${py}px)`; }
+  if (proc && innerWidth > 900 && plen) { pp = lerp(pp, clamp((prog(proc) - .05) / .85), .07); const p = pp; pline.style.strokeDashoffset = plen * (1 - p); let last = 0; stops.forEach((s, i) => { const on = p >= STOP_AT[i] - .01; s.classList.toggle("on", on); if (on) last = i; }); if (dayn) dayn.textContent = DAYS[last]; }
   if (proc && innerWidth <= 900) stops.forEach((s) => { const r = s.getBoundingClientRect(); s.classList.toggle("on", r.top < innerHeight * .75); });
   swing(dt);
   const studio = $("#studio"), grow = $("#grow");
-  if (studio && innerWidth > 700) { const p = prog(studio); const g = ease(clamp(p / .75)); grow.style.setProperty("--g", lerp(.16, 1, g)); grow.style.setProperty("--gi", clamp((g - .7) / .3)); }
+  if (studio && innerWidth > 700) { gg = lerp(gg, ease(clamp(prog(studio) / .75)), .08); const g = gg; grow.style.setProperty("--g", lerp(.16, 1, g)); grow.style.setProperty("--gi", clamp((g - .7) / .3)); }
   if (nav) { const down = y > lastY + 2, upw = y < lastY - 2; if (down && y > 300) nav.classList.add("hide"); else if (upw || y < 300) nav.classList.remove("hide"); }
   lastY = y;
   if (mcta) mcta.classList.toggle("show", y > innerHeight * .8 && (innerHeight + y) < document.body.scrollHeight - 900);

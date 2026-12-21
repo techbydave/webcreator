@@ -1,0 +1,187 @@
+/* Brass Awning v4 interactions */
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k;
+const ease = (k) => 1 - Math.pow(1 - k, 3);
+const prog = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
+
+/* ---------- headings rise word by word; blocks reveal ---------- */
+$$(".rise").forEach((h) => {
+  const walk = (n) => [...n.childNodes].forEach((c) => {
+    if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.nodeValue.split(/(\s+)/).forEach((w) => { if (!w) return; if (/^\s+$/.test(w)) f.append(w); else { const o = document.createElement("span"); o.className = "w"; const i = document.createElement("span"); i.textContent = w; o.append(i); f.append(o); } }); c.replaceWith(f); }
+    else if (c.nodeType === 1 && c.tagName !== "BR") walk(c);
+  });
+  walk(h); $$(".w>span", h).forEach((s, i) => (s.style.transitionDelay = i * 60 + "ms"));
+});
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15, rootMargin: "0px 0px -6% 0px" });
+$$(".rise,.rv,.after").forEach((el) => io.observe(el));
+$$(".wcards .rv,.pgrid .rv,.agrid .rv").forEach((el, i) => (el.style.transitionDelay = (i % 3) * 90 + "ms"));
+
+/* ---------- typed headline ---------- */
+const typed = $("#typed");
+if (typed && !reduced) {
+  const words = ["launch.", "website.", "bookings.", "Google.", "launch."]; let wi = 0, ci = words[0].length, del = true, wait = 1700;
+  const tick = () => {
+    const w = words[wi];
+    if (wait > 0) { wait -= 60; return setTimeout(tick, 60); }
+    if (del) { ci--; typed.textContent = w.slice(0, ci); if (ci === 0) { del = false; wi = (wi + 1) % (words.length - 1); } setTimeout(tick, 45); }
+    else { const nw = words[wi]; ci++; typed.textContent = nw.slice(0, ci); if (ci === nw.length) { del = true; wait = 1800; } setTimeout(tick, 85); }
+  };
+  setTimeout(tick, 1200);
+}
+
+/* ---------- hero strip: a fan of devices that spreads as you scroll ---------- */
+const track = $("#track"), cards = track ? $$(".card3", track) : [];
+let mx = 0, smx = 0;
+addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth - .5; }, { passive: true });
+function layoutStrip(t, sp) {
+  const W = track.clientWidth, H = track.clientHeight, n = cards.length, mid = (n - 1) / 2;
+  const base = Math.min(H * .78, 300), gap = Math.min(W / (n - .5), 230) * (1 + sp * .12);
+  cards.forEach((c, i) => {
+    const d = i - mid, k = c.classList.contains("phone") ? .5 : c.classList.contains("laptop") ? 1.25 : .78;
+    const h = base * (c.classList.contains("laptop") ? .72 : 1) * (1 - Math.abs(d) * .045), w = c.classList.contains("laptop") ? h * 1.55 : h * k;
+    const drift = reduced ? 0 : Math.sin(t / 2400 + i) * 6;
+    const x = d * gap + smx * -40 * (1 + Math.abs(d) * .2), y = Math.pow(Math.abs(d), 1.6) * 7 * (1 - sp * .6) + drift - sp * 30;
+    const ry = d * -7 * (1 - sp * .5) + smx * 8, rz = d * 1.4 * (1 - sp);
+    c.style.width = w + "px"; c.style.height = h + "px";
+    c.style.transform = `translate(-50%,-50%) translate3d(${x}px,${y}px,${-Math.abs(d) * 40}px) rotateY(${ry}deg) rotateZ(${rz}deg)`;
+    c.style.zIndex = 20 - Math.round(Math.abs(d) * 2);
+  });
+}
+
+/* ---------- statement lights up word by word ---------- */
+const stmt = $("#stmt"); let sw = [];
+if (stmt) { const words = stmt.textContent.split(" "); stmt.innerHTML = words.map((w) => `<span class="sw">${w}</span>`).join(" "); sw = $$(".sw", stmt); }
+
+/* ---------- services: hover preview follows the cursor ---------- */
+const peek = $("#peek"), pimgs = peek ? $$("img", peek) : []; let px = 0, py = 0, tx = 0, ty = 0;
+$$(".srow").forEach((r) => {
+  r.addEventListener("pointerenter", () => { peek.classList.add("on"); pimgs.forEach((im, i) => im.classList.toggle("on", i === +r.dataset.img)); });
+  r.addEventListener("pointerleave", () => peek.classList.remove("on"));
+});
+addEventListener("pointermove", (e) => { tx = e.clientX + 24; ty = e.clientY - 140; }, { passive: true });
+
+/* ---------- process: the path draws as you scroll, stops light up ---------- */
+const proc = $("#process"), pline = $("#pline"), pbox = $("#pathbox"), stops = $$(".stop"), dayn = $("#dayn");
+const STOP_AT = [.02, .27, .52, .76, .985], DAYS = ["Day 1", "Day 2", "Day 5", "Day 12", "Day 14"];
+let plen = 0;
+function placeStops() {
+  if (!pline || innerWidth <= 900) { stops.forEach((s) => { s.style.left = s.style.top = ""; s.classList.remove("left"); }); return; }
+  plen = pline.getTotalLength(); pline.style.strokeDasharray = plen;
+  const vb = { w: 800, h: 600 }, bw = pbox.clientWidth, bh = pbox.clientHeight;
+  stops.forEach((s, i) => { const p = pline.getPointAtLength(plen * STOP_AT[i]); const x = p.x / vb.w * bw, y = p.y / vb.h * bh;
+    s.style.left = x + "px"; s.style.top = y + "px"; s.classList.toggle("left", x > bw * .62); });
+}
+
+/* ---------- lanyard badge: a damped pendulum you can grab ---------- */
+const lan = $("#lanyard"), badge = $("#badge"), cord = $("#cord");
+let ang = 0, vel = 0, drag = null, lastSY = scrollY, sv = 0;
+if (badge) {
+  badge.addEventListener("pointerdown", (e) => { drag = { x: e.clientX }; badge.setPointerCapture(e.pointerId); badge.style.cursor = "grabbing"; });
+  badge.addEventListener("pointermove", (e) => { if (!drag) return; const r = lan.getBoundingClientRect(); const ax = r.left + r.width / 2; ang = clamp(Math.atan2(e.clientX - ax, 300) * 1.2, -.9, .9); vel = 0; });
+  const up = () => { drag = null; badge.style.cursor = ""; };
+  badge.addEventListener("pointerup", up); badge.addEventListener("pointercancel", up);
+}
+function swing(dt) {
+  if (!badge) return;
+  if (!drag) { const acc = -9 * Math.sin(ang) - 1.6 * vel - sv * .0009 + (smx * .25 - ang) * .6; vel += acc * dt; ang += vel * dt; }
+  ang = clamp(ang, -1, 1);
+  const L = clamp(lan.clientHeight - 380, 130, 300), w = lan.clientWidth, top = 0, ax = w / 2, bx = ax + Math.sin(ang) * L, by = top + Math.cos(ang) * L - 34;
+  badge.style.left = bx + "px"; badge.style.top = (by + 34) + "px"; badge.style.transform = `rotate(${-ang * 57.3 * .85}deg)`;
+  badge.style.transformOrigin = "50% 0";
+  const sag = 30 * (1 - Math.abs(ang));
+  cord.setAttribute("d", `M ${ax - 34} ${top - 10} Q ${(ax + bx) / 2 - 20} ${by / 2 + sag} ${bx - 8} ${by + 6} M ${ax + 34} ${top - 10} Q ${(ax + bx) / 2 + 20} ${by / 2 + sag} ${bx + 8} ${by + 6}`);
+}
+
+/* ---------- promise rotator ---------- */
+const prom = $("#prom"), pdots = $$("#pdots button"); let pi = 0, ptimer;
+const showP = (i) => { pi = i; $$("span", prom).forEach((s, k) => s.classList.toggle("on", k === i)); pdots.forEach((d, k) => d.classList.toggle("on", k === i)); };
+pdots.forEach((d, i) => d.addEventListener("click", () => { showP(i); clearInterval(ptimer); ptimer = setInterval(() => showP((pi + 1) % pdots.length), 4200); }));
+if (prom && !reduced) ptimer = setInterval(() => showP((pi + 1) % pdots.length), 4200);
+
+/* ---------- FAQ ---------- */
+$$(".qi button").forEach((b) => b.addEventListener("click", () => { const q = b.parentElement, open = !q.classList.contains("open"); q.classList.toggle("open", open); b.setAttribute("aria-expanded", String(open)); }));
+
+/* ---------- plans pick the form option; quote form opens email ---------- */
+$$("[data-plan]").forEach((a) => a.addEventListener("click", () => { const p = $("#p"); if (p) p.value = a.dataset.plan; }));
+$("#quote")?.addEventListener("submit", (e) => {
+  e.preventDefault(); const f = e.target, err = $("#err");
+  if (!f.name.value.trim()) { err.textContent = "Please add your name."; f.name.focus(); return; }
+  if (!f.business.value.trim()) { err.textContent = "Please add your business name."; f.business.focus(); return; }
+  err.textContent = "";
+  const body = `Name: ${f.name.value}\nBusiness: ${f.business.value}\nPlan: ${f.plan.value}\n\n${f.message.value}`;
+  location.href = `mailto:dave@techbydave.com?subject=${encodeURIComponent("Website quote: " + f.business.value)}&body=${encodeURIComponent(body)}`;
+});
+
+/* ---------- nav: hides on the way down, active section ---------- */
+const nav = $(".v4nav"), links = $$(".v4nav ul a"), mcta = $("#mcta");
+const secs = links.map((a) => $(a.getAttribute("href"))).filter(Boolean);
+let lastY = scrollY;
+
+/* ---------- one frame loop ---------- */
+let prevT = performance.now();
+function frame(t) {
+  const dt = Math.min(.033, (t - prevT) / 1000); prevT = t;
+  smx = lerp(smx, mx, .06);
+  const y = scrollY;
+  sv = lerp(sv, y - lastSY, .2); lastSY = y;
+  if (track) { const sp = clamp(y / (innerHeight * .9)); layoutStrip(t, sp); }
+  if (sw.length) { const r = stmt.getBoundingClientRect(); const k = clamp((innerHeight * .85 - r.top) / (r.height + innerHeight * .45)); const n = Math.round(k * sw.length); sw.forEach((s, i) => s.classList.toggle("lit", i < n)); }
+  if (peek) { px = lerp(px, tx, .18); py = lerp(py, ty, .18); peek.style.transform = `translate(${px}px,${py}px)`; }
+  if (proc && innerWidth > 900 && plen) { const p = clamp((prog(proc) - .05) / .85); pline.style.strokeDashoffset = plen * (1 - p); let last = 0; stops.forEach((s, i) => { const on = p >= STOP_AT[i] - .01; s.classList.toggle("on", on); if (on) last = i; }); if (dayn) dayn.textContent = DAYS[last]; }
+  if (proc && innerWidth <= 900) stops.forEach((s) => { const r = s.getBoundingClientRect(); s.classList.toggle("on", r.top < innerHeight * .75); });
+  swing(dt);
+  const studio = $("#studio"), grow = $("#grow");
+  if (studio && innerWidth > 700) { const p = prog(studio); const g = ease(clamp(p / .75)); grow.style.setProperty("--g", lerp(.16, 1, g)); grow.style.setProperty("--gi", clamp((g - .7) / .3)); }
+  if (nav) { const down = y > lastY + 2, upw = y < lastY - 2; if (down && y > 300) nav.classList.add("hide"); else if (upw || y < 300) nav.classList.remove("hide"); }
+  lastY = y;
+  if (mcta) mcta.classList.toggle("show", y > innerHeight * .8 && (innerHeight + y) < document.body.scrollHeight - 900);
+  let cur = secs[0]; secs.forEach((s) => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = s; });
+  links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + cur.id));
+  requestAnimationFrame(frame);
+}
+addEventListener("resize", placeStops);
+addEventListener("load", placeStops);
+placeStops();
+requestAnimationFrame(frame);
+$$(".year").forEach((y) => (y.textContent = new Date().getFullYear()));
+})();
+
+/* ---------- currency switcher (same rules as the rest of the site) ---------- */
+(() => {
+  const CUR = [["USD","$"],["CAD","$"],["GBP","£"],["EUR","€"],["AUD","$"],["GHS","₵"],["NGN","₦"]];
+  const FALLBACK = { USD: 1, CAD: 1.38, GBP: 0.75, EUR: 0.87, AUD: 1.43, GHS: 11.2, NGN: 1375 };
+  const FIXED = { CAD: { 349: 479, 899: 1249, 39: 55, 40: 55, 75: 99, 35: 49, 150: 199, 120: 159, 199: 279, 79: 109, 149: 209, 249: 339, 58: 88 } };
+  let rates = { ...FALLBACK }, live = false;
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const guess = () => { const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "");
+    if (/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Moncton|Montreal|Whitehorse|Yellowknife|Iqaluit)/.test(tz)) return "CAD";
+    if (tz === "Europe/London") return "GBP"; if (/^Europe\//.test(tz)) return "EUR"; if (/^Australia\//.test(tz)) return "AUD";
+    if (tz === "Africa/Accra") return "GHS"; if (tz === "Africa/Lagos") return "NGN"; return "USD"; };
+  let code = store.get("wc-cur"); if (!CUR.some(([c]) => c === code)) code = guess();
+  const skip = /^(SCRIPT|STYLE|TEXTAREA|OPTION|SELECT|NOSCRIPT)$/;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (/\$\d/.test(n.nodeValue) && !skip.test(n.parentNode.nodeName) && !n.parentNode.closest(".cur")) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach((n) => { const frag = document.createDocumentFragment(); let last = 0; const s = n.nodeValue;
+    s.replace(/\$(\d[\d,]*)/g, (m, num, i) => { frag.append(s.slice(last, i)); const sp = document.createElement("span"); sp.className = "cur"; sp.dataset.usd = num.replace(/,/g, ""); sp.textContent = m; frag.append(sp); last = i + m.length; });
+    frag.append(s.slice(last)); n.replaceWith(frag); });
+  const prices = [...document.querySelectorAll(".cur")];
+  const nice = (v) => { if (v < 100) return Math.round(v); const step = Math.pow(10, Math.floor(Math.log10(v)) - 1) / 2; return Math.round(v / step) * step; };
+  const fmt = (v, c) => { try { return new Intl.NumberFormat("en", { style: "currency", currency: c, maximumFractionDigits: 0, minimumFractionDigits: 0, currencyDisplay: (c === "CAD" || c === "AUD") ? "symbol" : "narrowSymbol" }).format(v); } catch (e) { return c + " " + Math.round(v).toLocaleString("en"); } };
+  const render = () => { const r = rates[code] || 1;
+    prices.forEach((el) => { const usd = +el.dataset.usd, fixed = FIXED[code] && FIXED[code][usd]; const txt = code === "USD" ? "$" + usd.toLocaleString("en") : fmt(fixed || nice(usd * r), code); el.textContent = txt;
+      const big = el.closest(".price b"); el.style.fontSize = big && txt.length > 6 ? (6.4 / txt.length).toFixed(2) + "em" : ""; });
+    document.querySelectorAll(".curnote").forEach((el) => { el.innerHTML = code === "USD" ? "Prices in USD." : FIXED[code] ? `Prices in ${code === "CAD" ? "Canadian dollars" : code}.` : `Prices shown in ${code}, converted from USD at ${live ? "today's" : "a recent"} exchange rate and rounded. Your quote confirms the exact price.`; });
+    document.querySelectorAll(".cursel").forEach((s) => (s.value = code)); };
+  const navBtn = document.querySelector(".v4nav > .btn");
+  if (navBtn) { const wrap = document.createElement("label"); wrap.className = "curpick";
+    wrap.innerHTML = `<span class="sr">Currency</span><select class="cursel" id="cur-top">${CUR.map(([c, sym]) => `<option value="${c}">${c} ${sym}</option>`).join("")}</select>`;
+    wrap.querySelector("select").addEventListener("change", (e) => { code = e.target.value; store.set("wc-cur", code); render(); }); navBtn.before(wrap); }
+  render();
+  const apply = (data) => { CUR.forEach(([c]) => { if (data && data[c]) rates[c] = data[c]; }); live = true; render(); };
+  let cached = null; try { cached = JSON.parse(store.get("wc-rates") || "null"); } catch (e) {}
+  if (cached && Date.now() - cached.t < 432e5) apply(cached.r);
+  else if (window.fetch) { const ctl = window.AbortController ? new AbortController() : null; if (ctl) setTimeout(() => ctl.abort(), 5000);
+    fetch("https://open.er-api.com/v6/latest/USD", ctl ? { signal: ctl.signal } : {}).then((r) => r.json()).then((d) => { if (d && d.result === "success" && d.rates) { store.set("wc-rates", JSON.stringify({ t: Date.now(), r: d.rates })); apply(d.rates); } }).catch(() => {}); }
+})();

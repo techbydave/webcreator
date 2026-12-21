@@ -2,7 +2,7 @@
 SEO head, structured data and FAQ answers are taken from index.html so nothing is retyped."""
 import re, html, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
-src = (root / "index.html").read_text()
+src = (root / "tools" / "v3-index.html").read_text()  # content source: the previous homepage
 
 head_meta = src[src.index('<title>'):src.index('<link rel="preconnect"')]
 jsonld = re.search(r'<script type="application/ld\+json">.*?</script>', src, re.S).group(0)
@@ -203,5 +203,5 @@ page = f'''<!DOCTYPE html>
 </body>
 </html>
 '''
-(root / "preview.html").write_text(page)
-print("preview.html", len(page), "bytes,", len(faqs), "FAQs")
+(root / "index.html").write_text(page.replace('<meta name="robots" content="noindex">\n', ""))
+print("index.html", len(page), "bytes,", len(faqs), "FAQs")

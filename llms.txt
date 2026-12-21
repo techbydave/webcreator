@@ -1,0 +1,33 @@
+# Brass Awning
+
+> Brass Awning is a web design studio in Toronto, Canada, run by Dave (founder of the tech site TechByDave). It builds websites for small businesses with online booking, a private business dashboard, Google Business Profile setup, SEO and professional email, set up and connected in about 14 days at fixed prices.
+
+Brass Awning works with small businesses across Toronto and the Greater Toronto Area (Mississauga, Brampton, Etobicoke, Scarborough, North York, Vaughan, Markham, Caledon) and with clients anywhere online. It was formerly called WebCreator.
+
+## Plans and prices
+
+- Starter Website: CA$479 (US$349) one-time. Up to 5 mobile-friendly pages, a contact form, Google Business Profile setup, basic SEO and sitemap, connected to the client's domain. About 7 days.
+- Business Online: CA$1,249 (US$899) one-time. Everything in Starter plus up to 8 pages, a business dashboard (email, booking requests, visits, downloads), online booking the owner approves in one tap, professional email on the client's domain, SEO tools and Google Search Console, and a print-ready flyer and business card. About 14 days.
+- Care Plan: CA$55 (US$39) a month, optional. Hosting monitored, small updates, a monthly visits and Google report, and Google profile posts. Cancel any time.
+- Add-ons: Launch Content Kit for Instagram, Google review requests, appointment reminders, an AI assistant for the website, and a Growth Bundle.
+- Payment: 50% to start, 50% when the client approves the finished site. The client owns the domain, site and content. No monthly platform fee.
+
+## Who it's for
+
+- [Restaurants and cafés](https://brassawning.com/websites-for-restaurants.html): a menu the owner updates from a phone, a sold-out switch, reservation and order links, Google hours that match the site.
+- [Salons and barbers](https://brassawning.com/websites-for-salons.html): services and prices, online booking requests, portfolio.
+- [Counsellors and therapists](https://brassawning.com/websites-for-counsellors.html): a calm, private site with consultation requests.
+- [Cleaning services](https://brassawning.com/websites-for-cleaning-services.html): quote requests and a strong Google Maps listing.
+- [Contractors and trades](https://brassawning.com/websites-for-contractors.html): project photos and estimate requests.
+
+## Work
+
+- Afro Continental, a Ghanaian restaurant in Etobicoke: website with a live menu and a staff dashboard (afrocontinental.online).
+- RON Family Agape Counselling Solutions, Brampton: website, booking dashboard, Google profile and email (ronagapecounselling.com).
+- TechByDave, a consumer tech review site (techbydave.com).
+
+## Contact
+
+- Website: https://brassawning.com/
+- Email: dave@techbydave.com
+- About: https://brassawning.com/about.html

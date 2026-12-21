@@ -787,3 +787,10 @@ body::before{content:"";position:fixed;z-index:-1;pointer-events:none;width:min(
 @media (max-width:760px){body::before{width:120vw;right:-30vw}}
 /* keyword line at the top of the home headline */
 .copy h1 .h1k{display:block;font:500 .78rem/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 14px;padding:0}
+
+/* ================= one pop colour: lemon on blue + navy (like the reference video) ================= */
+:root{--pop:#f3e626;--pop2:#fff04d}
+.btn-blue{background:linear-gradient(180deg,var(--pop2),var(--pop));color:#14171c;font-weight:600;box-shadow:0 10px 26px rgba(186,168,0,.38),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-blue:hover{box-shadow:0 14px 32px rgba(186,168,0,.5),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-blue .dot{background:#14171c;color:var(--pop)}
+.copy h1 .hlt{display:inline;color:#16222f;background:linear-gradient(180deg,transparent 60%,var(--pop) 60%,var(--pop) 90%,transparent 90%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}

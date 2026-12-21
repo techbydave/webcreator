@@ -147,19 +147,20 @@ let lastY = scrollY;
 /* ---------- one frame loop ---------- */
 let prevT = performance.now(), sy = scrollY, pp = 0, gg = 0, spread = 0; const t0 = performance.now();
 function frame(t) {
-  const dt = Math.min(.033, (t - prevT) / 1000); prevT = t;
-  smx = lerp(smx, mx, .06);
+  const real = Math.min(.5, (t - prevT) / 1000), dt = Math.min(.033, real); prevT = t;
+  const damp = (k) => 1 - Math.pow(1 - k, real * 60);
+  smx = lerp(smx, mx, Math.min(1, .06 * real * 60));
   const y = scrollY;
   sv = lerp(sv, y - lastSY, .2); lastSY = y;
   sy = lerp(sy, y, 1 - Math.pow(1 - .14, dt * 60));
-  if (track) { spread = lerp(spread, clamp(y / (innerHeight * .9)), .08); layoutStrip(t, spread); }
+  if (track) { spread = lerp(spread, clamp(y / (innerHeight * .9)), damp(.08)); layoutStrip(t, spread); }
   if (sw.length) { const r = stmt.getBoundingClientRect(); const k = clamp((innerHeight * .85 - r.top) / (r.height + innerHeight * .45)); const n = Math.round(k * sw.length); sw.forEach((s, i) => s.classList.toggle("lit", i < n)); }
   if (peek) { px = lerp(px, tx, .12); py = lerp(py, ty, .12); peek.style.transform = `translate(${px}px,${py}px)`; }
-  if (proc && innerWidth > 900 && plen) { pp = lerp(pp, clamp((prog(proc) - .05) / .85), .07); const p = pp; pline.style.strokeDashoffset = plen * (1 - p); let last = 0; stops.forEach((s, i) => { const on = p >= STOP_AT[i] - .01; s.classList.toggle("on", on); if (on) last = i; }); if (dayn) dayn.textContent = DAYS[last]; }
+  if (proc && innerWidth > 900 && plen) { pp = lerp(pp, clamp((prog(proc) - .05) / .85), damp(.07)); const p = pp; pline.style.strokeDashoffset = plen * (1 - p); let last = 0; stops.forEach((s, i) => { const on = p >= STOP_AT[i] - .01; s.classList.toggle("on", on); if (on) last = i; }); if (dayn) dayn.textContent = DAYS[last]; }
   if (proc && innerWidth <= 900) stops.forEach((s) => { const r = s.getBoundingClientRect(); s.classList.toggle("on", r.top < innerHeight * .75); });
   swing(dt);
   const studio = $("#studio"), grow = $("#grow");
-  if (studio && innerWidth > 700) { gg = lerp(gg, ease(clamp(prog(studio) / .75)), .08); const g = gg; grow.style.setProperty("--g", lerp(.16, 1, g)); grow.style.setProperty("--gi", clamp((g - .7) / .3)); }
+  if (studio && innerWidth > 700) { gg = lerp(gg, ease(clamp(prog(studio) / .75)), damp(.08)); const g = gg; grow.style.setProperty("--g", lerp(.16, 1, g)); grow.style.setProperty("--gi", clamp((g - .7) / .3)); }
   if (nav) { const down = y > lastY + 2, upw = y < lastY - 2; if (down && y > 300) nav.classList.add("hide"); else if (upw || y < 300) nav.classList.remove("hide"); }
   lastY = y;
   if (mcta) mcta.classList.toggle("show", y > innerHeight * .8 && (innerHeight + y) < document.body.scrollHeight - 900);

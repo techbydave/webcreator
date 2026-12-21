@@ -5,7 +5,7 @@ PICTURE a 3D phone that swoops in and settles, a giant serif word behind it, gla
 COLOUR  60 icy blue-grey sky, 30 frosted white, 10 electric blue
 TYPE    Cormorant Garamond for the giant word and numbers, Inter (light) for everything else
 */
-:root{--ink:#1d2a38;--dim:#5d6f80;--mute:#8697a6;--blue:#1a5cff;--blue2:#4f86ff;--glass:rgba(255,255,255,.34);--glass2:rgba(255,255,255,.62);--edge:rgba(255,255,255,.65);--serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--shadow:0 20px 50px rgba(52,82,110,.16)}
+:root{--ink:#1d2a38;--dim:#3d4f66;--mute:#4a5c72;--blue:#1a5cff;--blue2:#4f86ff;--glass:rgba(255,255,255,.34);--glass2:rgba(255,255,255,.62);--edge:rgba(255,255,255,.65);--serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--shadow:0 20px 50px rgba(52,82,110,.16)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:30px}
 body{font:16px/1.6 var(--sans);color:var(--ink);background:linear-gradient(180deg,#d6e2eb,#c8d7e3 40%,#d9e4ec);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -770,3 +770,12 @@ section.nudge{padding:40px 0 10px}
 .motion .mag{translate:var(--mx,0px) var(--my,0px);transition:translate .35s cubic-bezier(.2,.8,.2,1),transform .25s,box-shadow .3s,background .3s,color .3s}
 .motion .spot{background-image:radial-gradient(340px circle at var(--sx,-999px) var(--sy,-999px),rgba(255,255,255,.6),rgba(255,255,255,0) 65%)}
 @media (prefers-reduced-motion:reduce){.sprog{display:none}}
+
+/* ================= vibrant blue ground (Dec 20) ================= */
+body{background:radial-gradient(60vw 50vh at 100% 0%,rgba(26,92,255,.18),transparent 70%) fixed,radial-gradient(50vw 50vh at 0% 100%,rgba(79,134,255,.2),transparent 70%) fixed,linear-gradient(180deg,#cfdcff,#bccfff 40%,#d2dfff)}
+.frame{background:radial-gradient(70% 60% at 55% 35%,#f6f9ff 0%,#d9e5ff 34%,#a8c2ff 74%,#86a9ff 100%)}
+.frame::after{background:radial-gradient(45% 35% at 12% 92%,rgba(26,92,255,.28),transparent 70%),radial-gradient(35% 30% at 90% 10%,rgba(255,255,255,.75),transparent 70%)}
+/* text on the brighter blue: darker greys, and a deeper blue for small blue text */
+:root{--dim:#3d4f66;--mute:#3f5168}
+.pill,.listing span,.step .when,.chap .k,.nicard .live,.cmp td.y,.cmp thead th.me,.ind .see,.copy .gets li.hl,footer a:hover,.fcol a:hover,.stat,.approve,.copy .gets li span,.portrait .tag .live{color:#1240c8}
+h1 em,h2 em,.say em,.about h1 em,.copy h1 .amp em,.val .big{color:#1655f5}

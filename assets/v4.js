@@ -82,8 +82,8 @@ if (stmt) { const words = stmt.textContent.split(" "); stmt.innerHTML = words.ma
 /* ---------- services: hover preview follows the cursor ---------- */
 const peek = $("#peek"), pimgs = peek ? $$("img", peek) : []; let px = 0, py = 0, tx = 0, ty = 0;
 $$(".srow").forEach((r) => {
-  r.addEventListener("pointerenter", () => { peek.classList.add("on"); pimgs.forEach((im, i) => im.classList.toggle("on", i === +r.dataset.img)); });
-  r.addEventListener("pointerleave", () => peek.classList.remove("on"));
+  r.addEventListener("pointerenter", () => { if (!peek) return; peek.classList.add("on"); pimgs.forEach((im, i) => im.classList.toggle("on", i === +r.dataset.img)); });
+  r.addEventListener("pointerleave", () => peek && peek.classList.remove("on"));
 });
 addEventListener("pointermove", (e) => { tx = e.clientX + 24; ty = e.clientY - 140; }, { passive: true });
 
@@ -141,7 +141,7 @@ $("#quote")?.addEventListener("submit", (e) => {
 
 /* ---------- nav: hides on the way down, active section ---------- */
 const nav = $(".v4nav"), links = $$(".v4nav ul a"), mcta = $("#mcta");
-const secs = links.map((a) => $(a.getAttribute("href"))).filter(Boolean);
+const secs = links.map((a) => { const h = a.getAttribute("href") || ""; return /^#[\w-]+$/.test(h) ? $(h) : null; }).filter(Boolean);
 let lastY = scrollY;
 
 /* ---------- one frame loop ---------- */
@@ -165,7 +165,7 @@ function frame(t) {
   lastY = y;
   if (mcta) mcta.classList.toggle("show", y > innerHeight * .8 && (innerHeight + y) < document.body.scrollHeight - 900);
   let cur = secs[0]; secs.forEach((s) => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = s; });
-  links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + cur.id));
+  if (cur) links.forEach((a) => { if (a.getAttribute("href").startsWith("#")) a.classList.toggle("on", a.getAttribute("href") === "#" + cur.id); });
   requestAnimationFrame(frame);
 }
 addEventListener("resize", placeStops);

@@ -66,7 +66,7 @@ page = f'''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 {jsonld}
-<link rel="stylesheet" href="assets/v4.css?v=2">
+<link rel="stylesheet" href="assets/v4.css?v=3">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -199,7 +199,7 @@ page = f'''<!DOCTYPE html>
 
 <a class="mcta" id="mcta" href="#contact" aria-hidden="true" tabindex="-1"><span><b>Free quote, same day</b><small>From $349 · fixed price</small></span><span class="btn btn-lunar"><span class="t">Get started</span><span class="arr">{ARR}</span></span></a>
 <div class="peekpos" hidden></div>
-<script src="assets/v4.js?v=4"></script>
+<script src="assets/v4.js?v=5"></script>
 <script async src="https://dashboard.brassawning.com/t.js"></script>
 </body>
 </html>

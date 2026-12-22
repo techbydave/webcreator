@@ -136,7 +136,7 @@ $("#quote")?.addEventListener("submit", (e) => {
   if (!f.business.value.trim()) { err.textContent = "Please add your business name."; f.business.focus(); return; }
   err.textContent = "";
   const body = `Name: ${f.name.value}\nBusiness: ${f.business.value}\nPlan: ${f.plan.value}\n\n${f.message.value}`;
-  location.href = `mailto:hello@brassawning.com?subject=${encodeURIComponent("Website quote: " + f.business.value)}&body=${encodeURIComponent(body)}`;
+  location.href = `mailto:info@brassawning.com?subject=${encodeURIComponent("Website quote: " + f.business.value)}&body=${encodeURIComponent(body)}`;
 });
 
 /* ---------- nav: hides on the way down, active section ---------- */

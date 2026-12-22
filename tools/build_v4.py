@@ -168,12 +168,12 @@ page = f'''<!DOCTYPE html>
     <span class="pills"><i></i><i></i><i></i>Websites built for real businesses</span>
     <h2>Have a business?<br><span class="sil">Let's get it online.</span></h2>
     <p>Book a free 15-minute call. No commitment. I reply within one business day.</p>
-    <div class="ctas">{btn("btn-lunar", "Book a free call", "#contact")}<a class="btn btn-ghost" href="mailto:hello@brassawning.com">Send a message {ARR}</a></div>
+    <div class="ctas">{btn("btn-lunar", "Book a free call", "#contact")}<a class="btn btn-ghost" href="mailto:info@brassawning.com">Send a message {ARR}</a></div>
   </div></div>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap cgrid">
-  <div><span class="eyebrow">Free quote</span><h2 class="rise" style="margin-top:12px">Let's get your<br><span class="soft">business online.</span></h2><p class="lead" style="margin-top:16px">Tell me a little about your business. I'll reply within one business day with a fixed price and a timeline.</p><a class="mail" href="mailto:hello@brassawning.com">hello@brassawning.com</a></div>
+  <div><span class="eyebrow">Free quote</span><h2 class="rise" style="margin-top:12px">Let's get your<br><span class="soft">business online.</span></h2><p class="lead" style="margin-top:16px">Tell me a little about your business. I'll reply within one business day with a fixed price and a timeline.</p><a class="mail" href="mailto:info@brassawning.com">info@brassawning.com</a></div>
   <form id="quote" novalidate>
     <div class="field"><input id="n" name="name" placeholder=" " autocomplete="name" required><label for="n">Your name</label></div>
     <div class="field"><input id="b" name="business" placeholder=" " autocomplete="organization" required><label for="b">Business name</label></div>
@@ -191,7 +191,7 @@ page = f'''<!DOCTYPE html>
     <div><a class="brand" href="/">{LOGO_L}Brass Awning</a><p>Websites, booking dashboards and Google setup for small businesses in Toronto and beyond.</p>{btn("btn-lunar", "Book a free call", "#contact")}</div>
     <nav aria-label="Studio"><h4>Studio</h4><a href="#work">Work</a><a href="#included">Services</a><a href="#process">Process</a><a href="#plans">Plans</a><a href="about.html">About</a></nav>
     <nav aria-label="Who it's for"><h4>Who it's for</h4><a href="websites-for-restaurants.html">Restaurants</a><a href="websites-for-salons.html">Salons + barbers</a><a href="websites-for-counsellors.html">Counsellors</a><a href="websites-for-cleaning-services.html">Cleaning services</a><a href="websites-for-contractors.html">Contractors</a></nav>
-    <nav aria-label="Contact"><h4>Contact</h4><a href="mailto:hello@brassawning.com">hello@brassawning.com</a><a href="https://www.instagram.com/brassawning/" target="_blank" rel="noopener">Instagram</a><a href="https://techbydave.com">TechByDave</a></nav>
+    <nav aria-label="Contact"><h4>Contact</h4><a href="mailto:info@brassawning.com">info@brassawning.com</a><a href="https://www.instagram.com/brassawning/" target="_blank" rel="noopener">Instagram</a><a href="https://techbydave.com">TechByDave</a></nav>
   </div>
   <div class="wrap fbase"><span>© <span class="year">2026</span> Brass Awning, Toronto, Canada</span><a href="#top">Back to top ↑</a></div>
   <div class="dotword" data-t="brass awning" aria-hidden="true">brass awning</div>

@@ -179,7 +179,7 @@ $$(".year").forEach((y) => (y.textContent = new Date().getFullYear()));
 (() => {
   const CUR = [["USD","$"],["CAD","$"],["GBP","£"],["EUR","€"],["AUD","$"],["GHS","₵"],["NGN","₦"]];
   const FALLBACK = { USD: 1, CAD: 1.38, GBP: 0.75, EUR: 0.87, AUD: 1.43, GHS: 11.2, NGN: 1375 };
-  const FIXED = { CAD: { 349: 479, 899: 1249, 39: 55, 40: 55, 75: 99, 35: 49, 150: 199, 120: 159, 199: 279, 79: 109, 149: 209, 249: 339, 58: 88 } };
+  const FIXED = { CAD: { 349: 479, 899: 1249, 39: 55, 40: 55, 75: 99, 35: 49, 150: 199, 120: 159, 199: 279, 79: 109, 149: 199, 249: 339, 58: 88, 590: 790, 1490: 1990, 59: 79, 99: 139, 299: 399, 250: 349 } };
   let rates = { ...FALLBACK }, live = false;
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   const guess = () => { const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "");

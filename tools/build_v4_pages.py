@@ -196,7 +196,7 @@ def niche(p):
   </div>
 </div></section>
 
-{faq_block(p["faq_h2"], p["faq"], f"Have a question about a website for {trade}? Ask me directly and I'll answer within one business day.")}'''
+{faq_block(p["faq_h2"], p["faq"], f"Have a question about a website for {trade}? Ask us directly and we'll answer within one business day.")}'''
     return shell(p, body, {"faq"})
 
 
@@ -210,7 +210,7 @@ def about(p):
   <div><span class="eyebrow anim">About Brass Awning</span>
     <h1 class="anim d1">{rich(p["h1"])}</h1>
     <p class="lead anim d2" style="margin-top:20px">{html.escape(p["lead"], quote=False)}</p>
-    <div class="ctas anim d3" style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">{btn("btn-navy", "Work with me", "#contact")}<a class="btn btn-ghost" href="https://techbydave.com" target="_blank" rel="noopener">Visit TechByDave {NE}</a></div></div>
+    <div class="ctas anim d3" style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">{btn("btn-navy", "Work with us", "#contact")}<a class="btn btn-ghost" href="https://techbydave.com" target="_blank" rel="noopener">Visit TechByDave {NE}</a></div></div>
   {LANYARD}
 </div></section>
 
@@ -222,7 +222,7 @@ def about(p):
 </div></section>
 
 <section class="isec tight" id="values"><div class="wrap">
-  <div class="whead"><div><span class="eyebrow">How I work</span><h2 class="rise" style="margin-top:12px">{rich(p["values_h2"])}</h2></div></div>
+  <div class="whead"><div><span class="eyebrow">How we work</span><h2 class="rise" style="margin-top:12px">{rich(p["values_h2"])}</h2></div></div>
   <div class="pcards three">{vals}</div>
 </div></section>
 

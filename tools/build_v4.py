@@ -43,7 +43,7 @@ ICON = {
  'rocket': '<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>',
 }
 steps = [("Day 1", "Free 15-minute call", "No pressure, no sales pitch. You get a fixed price the same day.", "call"),
-         ("Days 2–4", "Homepage preview", "I design your homepage first, so you approve the look before the build.", "eye"),
+         ("Days 2–4", "Homepage preview", "We design your homepage first, so you approve the look before the build.", "eye"),
          ("Days 5–11", "Build + booking", "Pages, booking, dashboard, Google profile and email, all connected.", "build"),
          ("Days 12–13", "Your review", "You click through everything and ask for changes.", "check"),
          ("Day 14", "Launch", "Your business goes fully online. Pay the second half only when you're happy.", "rocket")]
@@ -85,10 +85,10 @@ page = f'''<!DOCTYPE html>
 <section class="hero" id="top">
   <div class="wrap">
     <h1><span class="h1k">Toronto web design for small businesses</span>From first call<br>to <span class="typed" id="typed">launch.</span><span class="caret" aria-hidden="true"></span></h1>
-    <p class="lead">I design and build websites with online booking, your own dashboard, Google profile and email, for small businesses in Toronto. Fixed price, live in about 14 days.</p>
+    <p class="lead">We design and build websites with online booking, your own dashboard, Google profile and email, for small businesses in Toronto. Fixed price, live in about 14 days.</p>
     <div class="ctas">{btn("btn-navy", "Book a free call", "#contact")}<a class="btn btn-ghost" href="#work">See the work {ARR}</a></div>
   </div>
-  <div class="strip" aria-label="Websites I've built"><div class="track" id="track">{strip_html}</div></div>
+  <div class="strip" aria-label="Websites we've built"><div class="track" id="track">{strip_html}</div></div>
   <div class="wrap trust"><small>Built for businesses like</small><span>Afro Continental</span><span class="ron">RON Counselling</span><span class="tdb">TechByDave</span><span class="you">Your business next</span></div>
 </section>
 
@@ -97,7 +97,7 @@ page = f'''<!DOCTYPE html>
   <div class="wcards">
     <a class="wcard rv" href="https://afrocontinental.online" target="_blank" rel="noopener"><div class="dev"><div class="lap"><img src="images/work-afro.jpg" alt="Afro Continental website" loading="lazy"></div><div class="ph"><img src="images/phone-afro.jpg" alt="" loading="lazy"></div></div><div class="meta"><div><h3>Afro Continental</h3><p>Restaurant: live menu, staff dashboard, team logins, flyers</p></div><span class="go">{NE}</span></div></a>
     <a class="wcard rv" href="https://ronagapecounselling.com" target="_blank" rel="noopener"><div class="dev"><div class="lap"><img src="images/work-ron.jpg" alt="RON Family Agape Counselling website" loading="lazy"></div><div class="ph"><img src="images/phone-ron.jpg" alt="" loading="lazy"></div></div><div class="meta"><div><h3>RON Counselling</h3><p>Counselling practice: booking dashboard, Google profile, email</p></div><span class="go">{NE}</span></div></a>
-    <a class="wcard next rv" href="#contact"><div><span class="eyebrow">Next project</span><p class="big" style="margin-top:16px">Your business<br>could be next.</p></div><div class="meta"><p>Tell me what you do. I'll reply within one business day with a fixed price.</p><span class="go">{ARR}</span></div></a>
+    <a class="wcard next rv" href="#contact"><div><span class="eyebrow">Next project</span><p class="big" style="margin-top:16px">Your business<br>could be next.</p></div><div class="meta"><p>Tell us what you do. We'll reply within one business day with a fixed price.</p><span class="go">{ARR}</span></div></a>
   </div>
 </div></section>
 
@@ -117,10 +117,10 @@ page = f'''<!DOCTYPE html>
 </div></section>
 
 <section class="founder" id="about"><div class="wrap fgrid">
-  <div><span class="eyebrow">Available for new projects</span><h2 class="rise" style="margin-top:14px">Hello,<br>I'm <span class="nm">Dave.</span></h2>
+  <div><span class="eyebrow">Available for new projects</span><h2 class="rise" style="margin-top:14px">Meet<br>our founder, <span class="nm">Dave.</span></h2>
     <p class="role">Founder of Brass Awning, Toronto</p>
-    <p class="lead">I design and build every site myself, from the first call to launch day, and I stay on after. I also work in my family's restaurant, so I build for owners who don't have time to learn tech.</p>
-    <div class="ctas" style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">{btn("btn-navy", "Book a free call", "#contact")}<a class="btn btn-ghost" href="about.html">More about me {ARR}</a></div></div>
+    <p class="lead">Every Brass Awning site is designed and built by Dave, from the first call to launch day, and he stays on after. He also works in his family's restaurant, so we build for owners who don't have time to learn tech.</p>
+    <div class="ctas" style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">{btn("btn-navy", "Book a free call", "#contact")}<a class="btn btn-ghost" href="about.html">More about us {ARR}</a></div></div>
   <div class="lanyard" id="lanyard" aria-label="Dave's badge">
     <svg class="cord" aria-hidden="true"><path class="cordp" id="cord"/></svg>
     <div class="badge" id="badge"><div class="photo"><img src="images/dave.jpg" alt="Dave, founder of Brass Awning" loading="lazy"></div>
@@ -146,18 +146,18 @@ page = f'''<!DOCTYPE html>
   <p class="fine">Your domain and email account are billed to you at cost by the provider. You own everything.</p>
 </div></section>
 
-<section class="promise"><div class="wrap"><div class="pcard rv"><span class="eyebrow" style="color:var(--s400)">My promise</span><p class="q" id="prom">{prom_html}</p><div class="dots" id="pdots">{dots_html}</div></div></div></section>
+<section class="promise"><div class="wrap"><div class="pcard rv"><span class="eyebrow" style="color:var(--s400)">Our promise</span><p class="q" id="prom">{prom_html}</p><div class="dots" id="pdots">{dots_html}</div></div></div></section>
 
 <section class="after" id="after"><div class="wrap">
-  <div class="whead"><div><span class="eyebrow">After launch</span><h2 class="rise" style="margin-top:12px">Launching is just<br><span class="soft">the beginning.</span></h2></div><p class="lead">I keep your site fast, safe and up to date, and help you grow with a plan built for your business.</p></div>
+  <div class="whead"><div><span class="eyebrow">After launch</span><h2 class="rise" style="margin-top:12px">Launching is just<br><span class="soft">the beginning.</span></h2></div><p class="lead">We keep your site fast, safe and up to date, and help you grow with a plan built for your business.</p></div>
   <div class="agrid">
-    <div class="acard rv"><ul><li>Site speed check <em>Monthly</em></li><li>Security + backups <em>Protected</em></li><li>Small updates <em>1 hr / month</em></li><li>Replies <em>Within 1 day</em></li></ul><div><h3>I don't disappear.</h3><p>One person who knows your site, a message away.</p></div></div>
+    <div class="acard rv"><ul><li>Site speed check <em>Monthly</em></li><li>Security + backups <em>Protected</em></li><li>Small updates <em>1 hr / month</em></li><li>Replies <em>Within 1 day</em></li></ul><div><h3>We don't disappear.</h3><p>One person who knows your site, a message away.</p></div></div>
     <div class="acard navy rv"><div class="bars" aria-hidden="true"><i style="--h:28"></i><i style="--h:40"></i><i style="--h:36"></i><i style="--h:55"></i><i style="--h:62"></i><i style="--h:78"></i><i style="--h:94"></i></div><div><h3>Grow on Google.</h3><p>A monthly report on visits and searches, plus two Google profile posts a month on the Care Plan.</p></div></div>
   </div>
 </div></section>
 
 <section class="faq" id="faq"><div class="wrap fqgrid">
-  <div class="side"><span class="eyebrow">FAQ</span><h2 class="rise" style="margin-top:12px">Questions<br><span class="soft">owners ask.</span></h2><p class="lead">Still have a question? Ask me directly and I'll answer within one business day.</p>{btn("btn-navy", "Ask a question", "#contact")}</div>
+  <div class="side"><span class="eyebrow">FAQ</span><h2 class="rise" style="margin-top:12px">Questions<br><span class="soft">owners ask.</span></h2><p class="lead">Still have a question? Ask us directly and we'll answer within one business day.</p>{btn("btn-navy", "Ask a question", "#contact")}</div>
   <div class="qs" id="qs">{faq_html}</div>
 </div></section>
 
@@ -167,13 +167,13 @@ page = f'''<!DOCTYPE html>
   <div class="grow" id="grow"><div class="in">
     <span class="pills"><i></i><i></i><i></i>Websites built for real businesses</span>
     <h2>Have a business?<br><span class="sil">Let's get it online.</span></h2>
-    <p>Book a free 15-minute call. No commitment. I reply within one business day.</p>
+    <p>Book a free 15-minute call. No commitment. We reply within one business day.</p>
     <div class="ctas">{btn("btn-lunar", "Book a free call", "#contact")}<a class="btn btn-ghost" href="mailto:info@brassawning.com">Send a message {ARR}</a></div>
   </div></div>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap cgrid">
-  <div><span class="eyebrow">Free quote</span><h2 class="rise" style="margin-top:12px">Let's get your<br><span class="soft">business online.</span></h2><p class="lead" style="margin-top:16px">Tell me a little about your business. I'll reply within one business day with a fixed price and a timeline.</p><a class="mail" href="mailto:info@brassawning.com">info@brassawning.com</a></div>
+  <div><span class="eyebrow">Free quote</span><h2 class="rise" style="margin-top:12px">Let's get your<br><span class="soft">business online.</span></h2><p class="lead" style="margin-top:16px">Tell us a little about your business. We'll reply within one business day with a fixed price and a timeline.</p><a class="mail" href="mailto:info@brassawning.com">info@brassawning.com</a></div>
   <form id="quote" novalidate>
     <div class="field"><input id="n" name="name" placeholder=" " autocomplete="name" required><label for="n">Your name</label></div>
     <div class="field"><input id="b" name="business" placeholder=" " autocomplete="organization" required><label for="b">Business name</label></div>

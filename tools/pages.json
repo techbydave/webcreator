@@ -3,7 +3,7 @@
   "title": "Restaurant Website Design Toronto | Brass Awning",
   "desc": "Websites for restaurants in Toronto. A menu you update from your phone, a sold-out switch, reservations and order links, and Google hours that match your site. Live in about 14 days, from $349.",
   "canonical": "https://brassawning.com/websites-for-restaurants.html",
-  "jsonld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Service\", \"name\": \"A restaurant website that fills your tables.\", \"serviceType\": \"Website design\", \"url\": \"https://brassawning.com/websites-for-restaurants.html\", \"audience\": {\"@type\": \"BusinessAudience\", \"name\": \"Restaurants, cafés & takeout spots\"}, \"areaServed\": [{\"@type\": \"City\", \"name\": \"Toronto\"}, {\"@type\": \"AdministrativeArea\", \"name\": \"Greater Toronto Area\"}, \"Worldwide\"], \"provider\": {\"@id\": \"https://brassawning.com/#business\", \"@type\": \"ProfessionalService\", \"name\": \"Brass Awning\", \"url\": \"https://brassawning.com/\"}, \"offers\": [{\"@type\": \"Offer\", \"name\": \"Starter Website\", \"price\": \"479\", \"priceCurrency\": \"CAD\"}, {\"@type\": \"Offer\", \"name\": \"Business Online\", \"price\": \"1249\", \"priceCurrency\": \"CAD\"}, {\"@type\": \"Offer\", \"name\": \"Starter Website\", \"price\": \"349\", \"priceCurrency\": \"USD\"}, {\"@type\": \"Offer\", \"name\": \"Business Online\", \"price\": \"899\", \"priceCurrency\": \"USD\"}]}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Can I change prices or mark a dish sold out myself?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. You log in to your dashboard on your phone, change a price or tap sold out, and the website updates right away. No calling me, no waiting.\"}}, {\"@type\": \"Question\", \"name\": \"I'm already on Uber Eats and DoorDash. Why do I need a website?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Delivery apps take a cut of every order and show your competitors right next to you. Your website is where people check your menu, hours and location, shows up on Google, and can send pickup orders and calls straight to you.\"}}, {\"@type\": \"Question\", \"name\": \"Can people reserve a table?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Guests send a reservation request with the date, time and party size. It waits in your dashboard and you confirm it when you're free, and they get a confirmation email.\"}}, {\"@type\": \"Question\", \"name\": \"Can customers order and pay on the website?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Online ordering with payment isn't part of the standard package. Most restaurants start with links to their delivery apps and a call-to-order button. If you want your own online ordering, tell me and I'll include it in your quote.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Brass Awning\", \"item\": \"https://brassawning.com/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Restaurants, cafés & takeout spots\", \"item\": \"https://brassawning.com/websites-for-restaurants.html\"}]}]}",
+  "jsonld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Service\", \"name\": \"A restaurant website that fills your tables.\", \"serviceType\": \"Website design\", \"url\": \"https://brassawning.com/websites-for-restaurants.html\", \"audience\": {\"@type\": \"BusinessAudience\", \"name\": \"Restaurants, cafés & takeout spots\"}, \"areaServed\": [{\"@type\": \"City\", \"name\": \"Toronto\"}, {\"@type\": \"AdministrativeArea\", \"name\": \"Greater Toronto Area\"}, \"Worldwide\"], \"provider\": {\"@id\": \"https://brassawning.com/#business\", \"@type\": \"ProfessionalService\", \"name\": \"Brass Awning\", \"url\": \"https://brassawning.com/\"}, \"offers\": [{\"@type\": \"Offer\", \"name\": \"Starter Website\", \"price\": \"479\", \"priceCurrency\": \"CAD\"}, {\"@type\": \"Offer\", \"name\": \"Business Online\", \"price\": \"1249\", \"priceCurrency\": \"CAD\"}, {\"@type\": \"Offer\", \"name\": \"Starter Website\", \"price\": \"349\", \"priceCurrency\": \"USD\"}, {\"@type\": \"Offer\", \"name\": \"Business Online\", \"price\": \"899\", \"priceCurrency\": \"USD\"}]}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Can I change prices or mark a dish sold out myself?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. You log in to your dashboard on your phone, change a price or tap sold out, and the website updates right away. No calling us, no waiting.\"}}, {\"@type\": \"Question\", \"name\": \"I'm already on Uber Eats and DoorDash. Why do I need a website?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Delivery apps take a cut of every order and show your competitors right next to you. Your website is where people check your menu, hours and location, shows up on Google, and can send pickup orders and calls straight to you.\"}}, {\"@type\": \"Question\", \"name\": \"Can people reserve a table?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Guests send a reservation request with the date, time and party size. It waits in your dashboard and you confirm it when you're free, and they get a confirmation email.\"}}, {\"@type\": \"Question\", \"name\": \"Can customers order and pay on the website?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Online ordering with payment isn't part of the standard package. Most restaurants start with links to their delivery apps and a call-to-order button. If you want your own online ordering, tell us and we'll include it in your quote.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Brass Awning\", \"item\": \"https://brassawning.com/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Restaurants, cafés & takeout spots\", \"item\": \"https://brassawning.com/websites-for-restaurants.html\"}]}]}",
   "slug": "websites-for-restaurants",
   "label": "Restaurants, cafés & takeout spots",
   "h1": "A restaurant website that <em>fills your tables.</em>",
@@ -94,12 +94,12 @@
    ]
   ],
   "how_q": "From first call to fully online in about 14 days.",
-  "how": "Day 1: a free call and a fixed quote. I can pull your current menu from your delivery app page. Days 2–4: you approve your homepage. Days 5–12: I build and connect everything. Day 14: you're live and I walk you through it.",
+  "how": "Day 1: a free call and a fixed quote. We can pull your current menu from your delivery app page. Days 2–4: you approve your homepage. Days 5–12: We build and connect everything. Day 14: you're live and we walk you through it.",
   "faq_h2": "Questions restaurants <em>ask.</em>",
   "faq": [
    [
     "Can I change prices or mark a dish sold out myself?",
-    "Yes. You log in to your dashboard on your phone, change a price or tap sold out, and the website updates right away. No calling me, no waiting."
+    "Yes. You log in to your dashboard on your phone, change a price or tap sold out, and the website updates right away. No calling us, no waiting."
    ],
    [
     "I'm already on Uber Eats and DoorDash. Why do I need a website?",
@@ -111,7 +111,7 @@
    ],
    [
     "Can customers order and pay on the website?",
-    "Online ordering with payment isn't part of the standard package. Most restaurants start with links to their delivery apps and a call-to-order button. If you want your own online ordering, tell me and I'll include it in your quote."
+    "Online ordering with payment isn't part of the standard package. Most restaurants start with links to their delivery apps and a call-to-order button. If you want your own online ordering, tell us and we'll include it in your quote."
    ]
   ]
  },
@@ -119,7 +119,7 @@
   "title": "Salon Website Design Toronto | Brass Awning",
   "desc": "Websites for salons, barbers and beauty studios in Toronto. Clients see your services and prices, request a time online and you approve it in one tap. Live in about 14 days, from $349.",
   "canonical": "https://brassawning.com/websites-for-salons.html",
-  "jsonld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Service\", \"name\": \"A salon website that fills your chair.\", \"serviceType\": \"Website design\", \"url\": \"https://brassawning.com/websites-for-salons.html\", \"audience\": {\"@type\": \"BusinessAudience\", \"name\": \"Salons, barbers & beauty studios\"}, \"areaServed\": [{\"@type\": \"City\", \"name\": \"Toronto\"}, {\"@type\": \"AdministrativeArea\", \"name\": \"Greater Toronto Area\"}, \"Worldwide\"], \"provider\": {\"@id\": \"https://brassawning.com/#business\", \"@type\": \"ProfessionalService\", \"name\": \"Brass Awning\", \"url\": \"https://brassawning.com/\"}, \"offers\": [{\"@type\": \"Offer\", \"name\": \"Starter Website\", \"price\": \"479\", \"priceCurrency\": \"CAD\"}, {\"@type\": \"Offer\", \"name\": \"Business Online\", \"price\": \"1249\", \"priceCurrency\": \"CAD\"}, {\"@type\": \"Offer\", \"name\": \"Starter Website\", \"price\": \"349\", \"priceCurrency\": \"USD\"}, {\"@type\": \"Offer\", \"name\": \"Business Online\", \"price\": \"899\", \"priceCurrency\": \"USD\"}]}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Can clients book when I'm closed?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. They can send a booking request any time. It waits in your dashboard and you approve it when you're free.\"}}, {\"@type\": \"Question\", \"name\": \"I already get clients from Instagram. Why do I need a website?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Instagram gets attention. A website gives people one place to see your prices and book, shows up on Google, and belongs to you if the algorithm changes.\"}}, {\"@type\": \"Question\", \"name\": \"Can I show each stylist or barber?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Each person can have their own photo, specialties and work on the site.\"}}, {\"@type\": \"Question\", \"name\": \"Can clients pay a deposit online?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Online payments aren't part of the standard package. If you need deposits, tell me and I'll include it in your quote.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Brass Awning\", \"item\": \"https://brassawning.com/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Salons, barbers & beauty studios\", \"item\": \"https://brassawning.com/websites-for-salons.html\"}]}]}",
+  "jsonld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Service\", \"name\": \"A salon website that fills your chair.\", \"serviceType\": \"Website design\", \"url\": \"https://brassawning.com/websites-for-salons.html\", \"audience\": {\"@type\": \"BusinessAudience\", \"name\": \"Salons, barbers & beauty studios\"}, \"areaServed\": [{\"@type\": \"City\", \"name\": \"Toronto\"}, {\"@type\": \"AdministrativeArea\", \"name\": \"Greater Toronto Area\"}, \"Worldwide\"], \"provider\": {\"@id\": \"https://brassawning.com/#business\", \"@type\": \"ProfessionalService\", \"name\": \"Brass Awning\", \"url\": \"https://brassawning.com/\"}, \"offers\": [{\"@type\": \"Offer\", \"name\": \"Starter Website\", \"price\": \"479\", \"priceCurrency\": \"CAD\"}, {\"@type\": \"Offer\", \"name\": \"Business Online\", \"price\": \"1249\", \"priceCurrency\": \"CAD\"}, {\"@type\": \"Offer\", \"name\": \"Starter Website\", \"price\": \"349\", \"priceCurrency\": \"USD\"}, {\"@type\": \"Offer\", \"name\": \"Business Online\", \"price\": \"899\", \"priceCurrency\": \"USD\"}]}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Can clients book when I'm closed?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. They can send a booking request any time. It waits in your dashboard and you approve it when you're free.\"}}, {\"@type\": \"Question\", \"name\": \"I already get clients from Instagram. Why do I need a website?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Instagram gets attention. A website gives people one place to see your prices and book, shows up on Google, and belongs to you if the algorithm changes.\"}}, {\"@type\": \"Question\", \"name\": \"Can I show each stylist or barber?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Each person can have their own photo, specialties and work on the site.\"}}, {\"@type\": \"Question\", \"name\": \"Can clients pay a deposit online?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Online payments aren't part of the standard package. If you need deposits, tell us and we'll include it in your quote.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Brass Awning\", \"item\": \"https://brassawning.com/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Salons, barbers & beauty studios\", \"item\": \"https://brassawning.com/websites-for-salons.html\"}]}]}",
   "slug": "websites-for-salons",
   "label": "Salons, barbers & beauty studios",
   "h1": "A salon website that <em>fills your chair.</em>",
@@ -176,7 +176,7 @@
    ]
   ],
   "how_q": "From first call to fully online in about 14 days.",
-  "how": "Day 1: a free call and a fixed quote. Days 2–4: you approve your homepage. Days 5–12: I build and connect everything. Day 14: you're live and I walk you through it.",
+  "how": "Day 1: a free call and a fixed quote. Days 2–4: you approve your homepage. Days 5–12: We build and connect everything. Day 14: you're live and we walk you through it.",
   "faq_h2": "Questions salons <em>ask.</em>",
   "faq": [
    [
@@ -193,7 +193,7 @@
    ],
    [
     "Can clients pay a deposit online?",
-    "Online payments aren't part of the standard package. If you need deposits, tell me and I'll include it in your quote."
+    "Online payments aren't part of the standard package. If you need deposits, tell us and we'll include it in your quote."
    ]
   ]
  },
@@ -201,7 +201,7 @@
   "title": "Therapist & Counsellor Websites Toronto | Brass Awning",
   "desc": "Calm, trustworthy websites for counsellors, therapists and coaches in Toronto. Explain your approach, let clients request a consultation online and manage it all from a private dashboard. From $349.",
   "canonical": "https://brassawning.com/websites-for-counsellors.html",
-  "jsonld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Service\", \"name\": \"A practice website that feels safe to reach out to.\", \"serviceType\": \"Website design\", \"url\": \"https://brassawning.com/websites-for-counsellors.html\", \"audience\": {\"@type\": \"BusinessAudience\", \"name\": \"Counsellors, therapists & coaches\"}, \"areaServed\": [{\"@type\": \"City\", \"name\": \"Toronto\"}, {\"@type\": \"AdministrativeArea\", \"name\": \"Greater Toronto Area\"}, \"Worldwide\"], \"provider\": {\"@id\": \"https://brassawning.com/#business\", \"@type\": \"ProfessionalService\", \"name\": \"Brass Awning\", \"url\": \"https://brassawning.com/\"}, \"offers\": [{\"@type\": \"Offer\", \"name\": \"Starter Website\", \"price\": \"479\", \"priceCurrency\": \"CAD\"}, {\"@type\": \"Offer\", \"name\": \"Business Online\", \"price\": \"1249\", \"priceCurrency\": \"CAD\"}, {\"@type\": \"Offer\", \"name\": \"Starter Website\", \"price\": \"349\", \"priceCurrency\": \"USD\"}, {\"@type\": \"Offer\", \"name\": \"Business Online\", \"price\": \"899\", \"priceCurrency\": \"USD\"}]}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is the information people send private?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The site runs on a secure (HTTPS) connection and requests are only visible after you log in to your dashboard. I keep forms short and recommend not asking for personal health details in them.\"}}, {\"@type\": \"Question\", \"name\": \"Can clients request video sessions?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. You can offer in-person and video sessions, and clients choose when they request a time.\"}}, {\"@type\": \"Question\", \"name\": \"Have you built a site for a counselling practice before?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. My first client was a counselling practice: a new website, a booking dashboard, a Google Business Profile and professional email.\"}}, {\"@type\": \"Question\", \"name\": \"Can I offer a free first consultation?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It can be its own option on the booking form, with its own length and description.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Brass Awning\", \"item\": \"https://brassawning.com/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Counsellors, therapists & coaches\", \"item\": \"https://brassawning.com/websites-for-counsellors.html\"}]}]}",
+  "jsonld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Service\", \"name\": \"A practice website that feels safe to reach out to.\", \"serviceType\": \"Website design\", \"url\": \"https://brassawning.com/websites-for-counsellors.html\", \"audience\": {\"@type\": \"BusinessAudience\", \"name\": \"Counsellors, therapists & coaches\"}, \"areaServed\": [{\"@type\": \"City\", \"name\": \"Toronto\"}, {\"@type\": \"AdministrativeArea\", \"name\": \"Greater Toronto Area\"}, \"Worldwide\"], \"provider\": {\"@id\": \"https://brassawning.com/#business\", \"@type\": \"ProfessionalService\", \"name\": \"Brass Awning\", \"url\": \"https://brassawning.com/\"}, \"offers\": [{\"@type\": \"Offer\", \"name\": \"Starter Website\", \"price\": \"479\", \"priceCurrency\": \"CAD\"}, {\"@type\": \"Offer\", \"name\": \"Business Online\", \"price\": \"1249\", \"priceCurrency\": \"CAD\"}, {\"@type\": \"Offer\", \"name\": \"Starter Website\", \"price\": \"349\", \"priceCurrency\": \"USD\"}, {\"@type\": \"Offer\", \"name\": \"Business Online\", \"price\": \"899\", \"priceCurrency\": \"USD\"}]}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is the information people send private?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The site runs on a secure (HTTPS) connection and requests are only visible after you log in to your dashboard. We keep forms short and recommend not asking for personal health details in them.\"}}, {\"@type\": \"Question\", \"name\": \"Can clients request video sessions?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. You can offer in-person and video sessions, and clients choose when they request a time.\"}}, {\"@type\": \"Question\", \"name\": \"Have you built a site for a counselling practice before?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Our first client was a counselling practice: a new website, a booking dashboard, a Google Business Profile and professional email.\"}}, {\"@type\": \"Question\", \"name\": \"Can I offer a free first consultation?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It can be its own option on the booking form, with its own length and description.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Brass Awning\", \"item\": \"https://brassawning.com/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Counsellors, therapists & coaches\", \"item\": \"https://brassawning.com/websites-for-counsellors.html\"}]}]}",
   "slug": "websites-for-counsellors",
   "label": "Counsellors, therapists & coaches",
   "h1": "A practice website that feels <em>safe to reach out to.</em>",
@@ -258,12 +258,12 @@
    ]
   ],
   "how_q": "From first call to fully online in about 14 days.",
-  "how": "Day 1: a free call and a fixed quote. Days 2–4: you approve your homepage. Days 5–12: I build and connect everything. Day 14: you're live and I walk you through it.",
+  "how": "Day 1: a free call and a fixed quote. Days 2–4: you approve your homepage. Days 5–12: We build and connect everything. Day 14: you're live and we walk you through it.",
   "faq_h2": "Questions counsellors <em>ask.</em>",
   "faq": [
    [
     "Is the information people send private?",
-    "The site runs on a secure (HTTPS) connection and requests are only visible after you log in to your dashboard. I keep forms short and recommend not asking for personal health details in them."
+    "The site runs on a secure (HTTPS) connection and requests are only visible after you log in to your dashboard. We keep forms short and recommend not asking for personal health details in them."
    ],
    [
     "Can clients request video sessions?",
@@ -271,7 +271,7 @@
    ],
    [
     "Have you built a site for a counselling practice before?",
-    "Yes. My first client was a counselling practice: a new website, a booking dashboard, a Google Business Profile and professional email."
+    "Yes. Our first client was a counselling practice: a new website, a booking dashboard, a Google Business Profile and professional email."
    ],
    [
     "Can I offer a free first consultation?",
@@ -340,7 +340,7 @@
    ]
   ],
   "how_q": "From first call to fully online in about 14 days.",
-  "how": "Day 1: a free call and a fixed quote. Days 2–4: you approve your homepage. Days 5–12: I build and connect everything. Day 14: you're live and I walk you through it.",
+  "how": "Day 1: a free call and a fixed quote. Days 2–4: you approve your homepage. Days 5–12: We build and connect everything. Day 14: you're live and we walk you through it.",
   "faq_h2": "Questions cleaners <em>ask.</em>",
   "faq": [
    [
@@ -365,7 +365,7 @@
   "title": "Contractor Website Design Toronto | Brass Awning",
   "desc": "Websites for contractors, renovators, plumbers, electricians and trades in Toronto and the GTA. Show your past projects, get quote requests online and show up on Google Maps. From $349.",
   "canonical": "https://brassawning.com/websites-for-contractors.html",
-  "jsonld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Service\", \"name\": \"Show your best jobs. Win the next one.\", \"serviceType\": \"Website design\", \"url\": \"https://brassawning.com/websites-for-contractors.html\", \"audience\": {\"@type\": \"BusinessAudience\", \"name\": \"Contractors, renovators & trades\"}, \"areaServed\": [{\"@type\": \"City\", \"name\": \"Toronto\"}, {\"@type\": \"AdministrativeArea\", \"name\": \"Greater Toronto Area\"}, \"Worldwide\"], \"provider\": {\"@id\": \"https://brassawning.com/#business\", \"@type\": \"ProfessionalService\", \"name\": \"Brass Awning\", \"url\": \"https://brassawning.com/\"}, \"offers\": [{\"@type\": \"Offer\", \"name\": \"Starter Website\", \"price\": \"479\", \"priceCurrency\": \"CAD\"}, {\"@type\": \"Offer\", \"name\": \"Business Online\", \"price\": \"1249\", \"priceCurrency\": \"CAD\"}, {\"@type\": \"Offer\", \"name\": \"Starter Website\", \"price\": \"349\", \"priceCurrency\": \"USD\"}, {\"@type\": \"Offer\", \"name\": \"Business Online\", \"price\": \"899\", \"priceCurrency\": \"USD\"}]}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Can customers send photos of the job?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The standard quote form lets them describe the job in detail. If you need photo uploads, tell me and I'll include it in your quote.\"}}, {\"@type\": \"Question\", \"name\": \"Can I list my licences and insurance?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Showing licences, insurance and warranties is one of the best ways to build trust, and it goes right on your homepage.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to write everything myself?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Tell me about your business on a short call and I'll write the pages. You just check them.\"}}, {\"@type\": \"Question\", \"name\": \"How do I add new projects later?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Send me the photos and I'll add them, or add them yourself if you're on the Care Plan.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Brass Awning\", \"item\": \"https://brassawning.com/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Contractors, renovators & trades\", \"item\": \"https://brassawning.com/websites-for-contractors.html\"}]}]}",
+  "jsonld": "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Service\", \"name\": \"Show your best jobs. Win the next one.\", \"serviceType\": \"Website design\", \"url\": \"https://brassawning.com/websites-for-contractors.html\", \"audience\": {\"@type\": \"BusinessAudience\", \"name\": \"Contractors, renovators & trades\"}, \"areaServed\": [{\"@type\": \"City\", \"name\": \"Toronto\"}, {\"@type\": \"AdministrativeArea\", \"name\": \"Greater Toronto Area\"}, \"Worldwide\"], \"provider\": {\"@id\": \"https://brassawning.com/#business\", \"@type\": \"ProfessionalService\", \"name\": \"Brass Awning\", \"url\": \"https://brassawning.com/\"}, \"offers\": [{\"@type\": \"Offer\", \"name\": \"Starter Website\", \"price\": \"479\", \"priceCurrency\": \"CAD\"}, {\"@type\": \"Offer\", \"name\": \"Business Online\", \"price\": \"1249\", \"priceCurrency\": \"CAD\"}, {\"@type\": \"Offer\", \"name\": \"Starter Website\", \"price\": \"349\", \"priceCurrency\": \"USD\"}, {\"@type\": \"Offer\", \"name\": \"Business Online\", \"price\": \"899\", \"priceCurrency\": \"USD\"}]}, {\"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Can customers send photos of the job?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The standard quote form lets them describe the job in detail. If you need photo uploads, tell us and we'll include it in your quote.\"}}, {\"@type\": \"Question\", \"name\": \"Can I list my licences and insurance?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Showing licences, insurance and warranties is one of the best ways to build trust, and it goes right on your homepage.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to write everything myself?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Tell us about your business on a short call and we'll write the pages. You just check them.\"}}, {\"@type\": \"Question\", \"name\": \"How do I add new projects later?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Send us the photos and we'll add them, or add them yourself if you're on the Care Plan.\"}}]}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Brass Awning\", \"item\": \"https://brassawning.com/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Contractors, renovators & trades\", \"item\": \"https://brassawning.com/websites-for-contractors.html\"}]}]}",
   "slug": "websites-for-contractors",
   "label": "Contractors, renovators & trades",
   "h1": "Show your best jobs. <em>Win the next one.</em>",
@@ -422,12 +422,12 @@
    ]
   ],
   "how_q": "From first call to fully online in about 14 days.",
-  "how": "Day 1: a free call and a fixed quote. Days 2–4: you approve your homepage. Days 5–12: I build and connect everything. Day 14: you're live and I walk you through it.",
+  "how": "Day 1: a free call and a fixed quote. Days 2–4: you approve your homepage. Days 5–12: We build and connect everything. Day 14: you're live and we walk you through it.",
   "faq_h2": "Questions contractors <em>ask.</em>",
   "faq": [
    [
     "Can customers send photos of the job?",
-    "The standard quote form lets them describe the job in detail. If you need photo uploads, tell me and I'll include it in your quote."
+    "The standard quote form lets them describe the job in detail. If you need photo uploads, tell us and we'll include it in your quote."
    ],
    [
     "Can I list my licences and insurance?",
@@ -435,11 +435,11 @@
    ],
    [
     "Do I need to write everything myself?",
-    "No. Tell me about your business on a short call and I'll write the pages. You just check them."
+    "No. Tell us about your business on a short call and we'll write the pages. You just check them."
    ],
    [
     "How do I add new projects later?",
-    "Send me the photos and I'll add them, or add them yourself if you're on the Care Plan."
+    "Send us the photos and we'll add them, or add them yourself if you're on the Care Plan."
    ]
   ]
  },
@@ -449,15 +449,15 @@
   "canonical": "https://brassawning.com/about.html",
   "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"AboutPage\",\"name\":\"About Brass Awning\",\"url\":\"https://brassawning.com/about.html\",\"mainEntity\":{\"@type\":\"Organization\",\"name\":\"Brass Awning\",\"url\":\"https://brassawning.com/\",\"email\":\"info@brassawning.com\",\"founder\":{\"@type\":\"Person\",\"name\":\"Davis (Dave)\",\"jobTitle\":\"Founder\",\"url\":\"https://techbydave.com\"},\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"TechByDave\",\"url\":\"https://techbydave.com\"},\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Toronto\",\"addressRegion\":\"ON\",\"addressCountry\":\"CA\"}}}",
   "slug": "about",
-  "h1": "Hi, I'm Dave. I build websites small businesses can <em>actually run.</em>",
-  "lead": "Brass Awning is my web design studio in Toronto. I design the site, set up the tools behind it, and hand you one simple dashboard, so you can get back to the work you're good at.",
-  "say": "I started TechByDave to explain technology in plain English. Building it taught me that most small businesses don't need more tech: they need <em>the right few tools, set up properly,</em> and someone who answers when they have a question.",
+  "h1": "We build websites small businesses can <em>actually run.</em>",
+  "lead": "Brass Awning is a web design studio in Toronto, founded by Dave. We design the site, set up the tools behind it, and hand you one simple dashboard, so you can get back to the work you're good at.",
+  "say": "Dave started TechByDave to explain technology in plain English. Building it taught us that most small businesses don't need more tech: they need <em>the right few tools, set up properly,</em> and someone who answers when they have a question.",
   "story_h2": "From a tech blog to a <em>web studio.</em>",
   "story": [
    [
     "Where it started",
     "A tech blog called TechByDave",
-    "I started TechByDave to write honest reviews of gadgets: is it worth it, or a waste of money? It grew into a consumer tech publication with a newsletter, videos and a growing audience across TikTok, Instagram, YouTube, X and Pinterest.",
+    "Dave started TechByDave to write honest reviews of gadgets: is it worth it, or a waste of money? It grew into a consumer tech publication with a newsletter, videos and a growing audience across TikTok, Instagram, YouTube, X and Pinterest.",
     [
      "Reviews",
      "Newsletter",
@@ -466,8 +466,8 @@
    ],
    [
     "Learning by building",
-    "I built everything behind it myself",
-    "No templates. I wrote the site generator that publishes techbydave.com, automated the publishing schedule, and built a private analytics dashboard that pulls in website, search and social numbers. Every tool I now set up for clients, I use every day.",
+    "Everything behind it, built in-house",
+    "No templates. We wrote the site generator that publishes techbydave.com, automated the publishing schedule, and built a private analytics dashboard that pulls in website, search and social numbers. Every tool we set up for clients, we use every day.",
     [
      "HTML, CSS & JavaScript",
      "Python",
@@ -478,7 +478,7 @@
    [
     "First client",
     "A counselling practice goes fully online",
-    "RON Family Agape Counselling Solutions needed more than a new website. I redesigned the site and built a dashboard where she answers email, approves bookings and sees her visits, plus her Google Business Profile and professional email.",
+    "RON Family Agape Counselling Solutions needed more than a new website. We redesigned the site and built a dashboard where she answers email, approves bookings and sees her visits, plus her Google Business Profile and professional email.",
     [
      "Website",
      "Booking dashboard",
@@ -489,7 +489,7 @@
    [
     "Restaurant client",
     "A Ghanaian restaurant with a menu staff can run",
-    "Afro Continental in Etobicoke needed a website as warm as its food. I built a menu customers can browse with every option and add-on, and a dashboard where staff change prices, mark dishes sold out and upload photos, each with their own login.",
+    "Afro Continental in Etobicoke needed a website as warm as its food. We built a menu customers can browse with every option and add-on, and a dashboard where staff change prices, mark dishes sold out and upload photos, each with their own login.",
     [
      "Website",
      "Live menu",
@@ -511,7 +511,7 @@
   "values": [
    [
     "Plain English",
-    "No jargon. You'll always know what I'm doing and why it matters for your business."
+    "No jargon. You'll always know what we're doing and why it matters for your business."
    ],
    [
     "Fixed prices",
@@ -527,7 +527,7 @@
    ],
    [
     "Real replies",
-    "You talk to me, not a ticket system. I answer within one business day."
+    "You talk to a real person, not a ticket system. We answer within one business day."
    ]
   ],
   "mission_h2": "Why <em>TechByDave</em> exists.",
@@ -544,7 +544,7 @@
    ]
   ],
   "tools_h2": "Simple, reliable tools that keep <em>your costs low.</em>",
-  "tools_intro": "I pick tools with generous free plans, so your monthly costs stay close to zero.",
+  "tools_intro": "We pick tools with generous free plans, so your monthly costs stay close to zero.",
   "tools": [
    "HTML, CSS & JavaScript",
    "GitHub Pages hosting",

@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "A practice website that feels safe to reach out to.", "serviceType": "Website design", "url": "https://brassawning.com/websites-for-counsellors.html", "audience": {"@type": "BusinessAudience", "name": "Counsellors, therapists & coaches"}, "areaServed": [{"@type": "City", "name": "Toronto"}, {"@type": "AdministrativeArea", "name": "Greater Toronto Area"}, "Worldwide"], "provider": {"@id": "https://brassawning.com/#business", "@type": "ProfessionalService", "name": "Brass Awning", "url": "https://brassawning.com/"}, "offers": [{"@type": "Offer", "name": "Starter Website", "price": "479", "priceCurrency": "CAD"}, {"@type": "Offer", "name": "Business Online", "price": "1249", "priceCurrency": "CAD"}, {"@type": "Offer", "name": "Starter Website", "price": "349", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Business Online", "price": "899", "priceCurrency": "USD"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the information people send private?", "acceptedAnswer": {"@type": "Answer", "text": "The site runs on a secure (HTTPS) connection and requests are only visible after you log in to your dashboard. We keep forms short and recommend not asking for personal health details in them."}}, {"@type": "Question", "name": "Can clients request video sessions?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can offer in-person and video sessions, and clients choose when they request a time."}}, {"@type": "Question", "name": "Have you built a site for a counselling practice before?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Our first client was a counselling practice: a new website, a booking dashboard, a Google Business Profile and professional email."}}, {"@type": "Question", "name": "Can I offer a free first consultation?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It can be its own option on the booking form, with its own length and description."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Brass Awning", "item": "https://brassawning.com/"}, {"@type": "ListItem", "position": 2, "name": "Counsellors, therapists & coaches", "item": "https://brassawning.com/websites-for-counsellors.html"}]}]}</script>
-<link rel="stylesheet" href="assets/v4.css?v=4">
+<link rel="stylesheet" href="assets/v4.css?v=5">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -88,11 +88,13 @@
   <form id="quote" novalidate>
     <div class="field"><input id="n" name="name" placeholder=" " autocomplete="name" required><label for="n">Your name</label></div>
     <div class="field"><input id="b" name="business" placeholder=" " autocomplete="organization" required><label for="b">Business name</label></div>
+    <div class="frow"><div class="field"><input id="e" name="email" type="email" placeholder=" " autocomplete="email" required><label for="e">Email</label></div><div class="field"><input id="ph" name="phone" type="tel" placeholder=" " autocomplete="tel" inputmode="tel" required><label for="ph">Phone</label></div></div>
+    <div class="hp" aria-hidden="true"><label for="w">Website</label><input id="w" name="website" tabindex="-1" autocomplete="off"></div>
     <div class="field sel"><select id="p" name="plan"><option>Business Online</option><option>Restaurant setup (Business Online)</option><option>Starter Website</option><option>Care Plan</option><option>Business Online + Launch Content Kit</option><option>Business Online + Google review requests</option><option>Business Online + Appointment reminders</option><option>Business Online + AI assistant</option><option>Business Online + Growth Bundle</option><option>Not sure yet</option></select><label for="p">Plan</label></div>
     <div class="field"><textarea id="m" name="message" placeholder=" "></textarea><label for="m">What do you need?</label></div>
     <p class="err" id="err" role="status"></p>
     <button class="btn btn-navy" type="submit" style="justify-self:start"><span class="t">Send my request</span><span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
-    <span class="formnote">Free, with no obligation. Sending opens your email app with your details filled in.</span>
+    <span class="formnote">Free, with no obligation. We reply within one business day.</span>
   </form>
 </div></section>
 </main>
@@ -109,7 +111,7 @@
 </footer>
 
 <a class="mcta" id="mcta" href="#contact" aria-hidden="true" tabindex="-1"><span><b>Free quote, same day</b><small>From $590 · fixed price</small></span><span class="btn btn-lunar"><span class="t">Get started</span><span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span></a>
-<script src="assets/v4.js?v=6"></script>
+<script src="assets/v4.js?v=7"></script>
 <script async src="https://dashboard.brassawning.com/t.js"></script>
 </body>
 </html>

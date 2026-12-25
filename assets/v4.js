@@ -128,15 +128,29 @@ if (prom && !reduced) ptimer = setInterval(() => showP((pi + 1) % pdots.length),
 /* ---------- FAQ ---------- */
 $$(".qi button").forEach((b) => b.addEventListener("click", () => { const q = b.parentElement, open = !q.classList.contains("open"); q.classList.toggle("open", open); b.setAttribute("aria-expanded", String(open)); }));
 
-/* ---------- plans pick the form option; quote form opens email ---------- */
+/* ---------- plans pick the form option; quote form sends to the dashboard ---------- */
 $$("[data-plan]").forEach((a) => a.addEventListener("click", () => { const p = $("#p"); if (p) p.value = a.dataset.plan; }));
-$("#quote")?.addEventListener("submit", (e) => {
-  e.preventDefault(); const f = e.target, err = $("#err");
-  if (!f.name.value.trim()) { err.textContent = "Please add your name."; f.name.focus(); return; }
-  if (!f.business.value.trim()) { err.textContent = "Please add your business name."; f.business.focus(); return; }
-  err.textContent = "";
-  const body = `Name: ${f.name.value}\nBusiness: ${f.business.value}\nPlan: ${f.plan.value}\n\n${f.message.value}`;
-  location.href = `mailto:info@brassawning.com?subject=${encodeURIComponent("Website quote: " + f.business.value)}&body=${encodeURIComponent(body)}`;
+const QUOTE_URL = "https://cumnaymqcdhfsnklcsbx.supabase.co/functions/v1/ba-quote", loadedAt = Date.now();
+$("#quote")?.addEventListener("submit", async (e) => {
+  e.preventDefault(); const f = e.target, err = $("#err"), btn = f.querySelector('button[type="submit"]');
+  const need = (el, msg) => { err.textContent = msg; el.focus(); return false; };
+  const digits = f.phone.value.replace(/\D/g, "");
+  if (!f.name.value.trim()) return need(f.name, "Please add your name.");
+  if (!f.business.value.trim()) return need(f.business, "Please add your business name.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim())) return need(f.email, "Please add a valid email address.");
+  if (digits.length < 10 || digits.length > 15) return need(f.phone, "Please add a phone number with area code.");
+  err.textContent = ""; btn.disabled = true; btn.querySelector(".t").textContent = "Sending…";
+  const data = { name: f.name.value, business: f.business.value, email: f.email.value, phone: f.phone.value, plan: f.plan.value, message: f.message.value, website: f.website?.value || "", page: location.pathname, t: Date.now() - loadedAt };
+  try {
+    const r = await fetch(QUOTE_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error(j.error || "We couldn't send that. Please email info@brassawning.com.");
+    f.classList.add("sent");
+    f.innerHTML = `<div class="done" role="status"><span class="tick" aria-hidden="true">✓</span><h3>Thanks, ${f.name.value.trim().split(" ")[0].replace(/[<>&"]/g, "")}. We've got your request.</h3><p>We'll reply within one business day with a fixed price and a timeline. Need us sooner? Email <a href="mailto:info@brassawning.com">info@brassawning.com</a>.</p></div>`;
+  } catch (x) {
+    err.textContent = x.message || "We couldn't send that. Please email info@brassawning.com.";
+    btn.disabled = false; btn.querySelector(".t").textContent = "Send my request";
+  }
 });
 
 /* ---------- nav: hides on the way down, active section ---------- */

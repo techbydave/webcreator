@@ -38,7 +38,7 @@ def prices(s):
     s = s.replace('<a href="#plans">Plans</a>', '<a href="/plans/">Plans</a>').replace('<a href="index.html#plans">Plans</a>', '<a href="/plans/">Plans</a>')
     s = s.replace('class="btn btn-ghost" href="#plans">See plans', 'class="btn btn-ghost" href="/plans/">See plans')
     s = s.replace("One person from the first call to launch day, and after it.", "One point of contact from the first call to launch day, and after it.")
-    s = re.sub(r'v4\.css\?v=\d+', 'v4.css?v=4', s); s = re.sub(r'v4\.js\?v=\d+', 'v4.js?v=6', s)
+    s = re.sub(r'v4\.css\?v=\d+', 'v4.css?v=5', s); s = re.sub(r'v4\.js\?v=\d+', 'v4.js?v=7', s)
     return s
 
 PLANS_RE = re.compile(r'<section class="plans" id="plans">.*?</section>', re.S)

@@ -482,3 +482,13 @@ html.smooth{scroll-behavior:auto}
 .cmp .y{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--n900);color:#fff;font-size:.75rem}
 .cmp .x{color:var(--s400)}
 @media(max-width:700px){.pbi{padding:30px 24px}.cmp{min-width:0;font-size:.82rem;table-layout:fixed}.cmp tbody th,.cmp thead th:first-child{width:46%}.cmp th,.cmp td{padding:12px 10px}.cmp td{width:27%}.cmp thead th{font-size:.82rem}.cmp thead th b{font-size:1.05rem}}
+/* quote form: email + phone side by side, hidden honeypot, thank-you state */
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:inherit}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+#quote button[disabled]{opacity:.6;cursor:wait}
+#quote .done{padding:30px 6px;text-align:left}
+#quote .done .tick{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--n900);color:#fff;font-size:1.2rem}
+#quote .done h3{margin-top:18px;font-weight:500;font-size:1.5rem;letter-spacing:-.025em;line-height:1.15}
+#quote .done p{margin-top:10px;color:var(--dim);max-width:46ch}
+#quote .done a{text-decoration:underline}
+@media(max-width:600px){.frow{grid-template-columns:1fr}}

@@ -1,3 +1,5 @@
+/* Motion kit options (assets/micro.js reads these when it loads) */
+window.MI_OPTS = { tabs: ".v4nav ul", magnet: ".btn-navy, .btn-lunar", spot: ".plan, .qi, .wcard", count: ".cur", roll: ".cur" };
 /* Brass Awning v4 interactions */
 (() => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];

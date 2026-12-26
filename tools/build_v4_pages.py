@@ -105,7 +105,8 @@ def shell(p, body, local):
 {FOOT}
 
 {MCTA}
-<script src="assets/v4.js?v=5"></script>
+<script src="assets/v4.js?v=8"></script>
+<script defer src="assets/micro.js?v=1"></script>
 <script async src="https://dashboard.brassawning.com/t.js"></script>
 </body>
 </html>

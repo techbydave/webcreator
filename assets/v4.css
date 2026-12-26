@@ -113,7 +113,7 @@ h2 .soft{color:var(--s500)}
 .wcard p{font-size:.86rem;color:var(--dim);line-height:1.45;margin-top:4px}
 .go{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--n900);color:#fff;transition:transform .4s var(--ease)}
 .go svg{width:14px;height:14px}
-.wcard:hover .go{transform:rotate(-45deg)}
+.wcard:hover .go:not(.mi-xbtn){transform:rotate(-45deg)}
 .wcard.next{background:var(--n900);color:var(--s100);justify-content:space-between}
 .wcard.next p{color:var(--s400)}
 .wcard.next .big{font-weight:500;font-size:2rem;line-height:1.05;letter-spacing:-.03em}
@@ -492,3 +492,12 @@ html.smooth{scroll-behavior:auto}
 #quote .done p{margin-top:10px;color:var(--dim);max-width:46ch}
 #quote .done a{text-decoration:underline}
 @media(max-width:600px){.frow{grid-template-columns:1fr}}
+
+/* Motion kit (assets/micro.js) */
+:root{--mi-glow:rgba(42,58,104,.06);--mi-toast-bg:#0a1124;--mi-toast-ink:#eceef2;--mi-toast-btn:#eceef2}
+.v4nav{--mi-glow:rgba(255,255,255,.08)}
+.go.mi-xbtn{width:auto;min-width:44px;padding:0 15px;border-radius:999px;display:inline-flex;justify-content:center}
+.go.mi-xbtn svg{transition:rotate .4s var(--ease)}
+.go.mi-xbtn .mi-xl{font-size:.82rem;font-weight:600}
+.wcard:hover .go.mi-xbtn .mi-xl{grid-template-columns:1fr;opacity:1;margin-left:.45em}
+.wcard:hover .go.mi-xbtn svg{rotate:45deg}

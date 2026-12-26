@@ -106,7 +106,7 @@ def shell(p, body, local):
 
 {MCTA}
 <script src="assets/v4.js?v=8"></script>
-<script defer src="assets/micro.js?v=3"></script>
+<script defer src="assets/micro.js?v=4"></script>
 <script async src="https://dashboard.brassawning.com/t.js"></script>
 </body>
 </html>

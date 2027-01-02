@@ -13,3 +13,6 @@ Freelance site at **webcreator.techbydave.com**: the "Your business. Fully onlin
 - Prices and plan contents: the `#plans` section of `index.html`.
 - The quote form opens the visitor's email app addressed to dave@techbydave.com (no server needed).
 - "Recent work" links: the `#work` section.
+
+## Search pages
+Run `python3 tools/build_plans.py`, then `python3 tools/build_seo.py`. The second one keeps prices in Google's data correct and rebuilds the case studies, guides and sitemap.
